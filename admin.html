@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin</title>
+<style>
+/* COLORS: change them in config.js (theme). The values below are only fallbacks. */
+:root{--green:#1F4D3A;--accent:#F2A900;--bg:#FBFAF5;--text:#23201B;--muted:#6F6A5F;--line:#E6E1D3;--danger:#B3341F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* ---- Login ---- */
+#boot{text-align:center;padding:60px 20px;color:var(--muted)}
+#login{max-width:380px;margin:12vh auto 0;padding:0 20px}
+#login h1{font:700 28px Georgia,"Times New Roman",serif;color:var(--green);margin-bottom:6px}
+#login p{color:var(--muted);margin-bottom:10px}
+
+/* ---- Layout ---- */
+#ahead{background:var(--green);color:#fff;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px}
+#ahead b{flex:1;font:700 19px Georgia,"Times New Roman",serif}
+#ahead button{color:#fff;padding:0 12px;font-size:14px;border:1px solid rgba(255,255,255,.5);border-radius:18px;min-height:36px}
+#snote{background:var(--accent);color:#2a1d00;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:12px}
+#atabs{display:flex;position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+#atabs button{flex:1;font-weight:600;font-size:15px;padding:0 4px;border-bottom:3px solid transparent;color:var(--muted)}
+#atabs button.on{color:var(--green);border-bottom-color:var(--green)}
+#atabs i{font-style:normal;background:var(--danger);color:#fff;border-radius:10px;font-size:12px;padding:1px 7px;margin-left:4px}
+main{max-width:900px;margin:0 auto;padding:12px 12px 60px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.hint{font-size:13.5px;color:var(--muted);margin:6px 2px}
+
+/* ---- Form controls ---- */
+label,.lbl{display:block;margin-top:12px;font-weight:600;font-size:15px}
+.f{display:block;width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;margin-top:5px;background:#fff}
+textarea.f{height:84px;padding:10px 12px;resize:vertical}
+.f:focus{outline:2px solid var(--green);border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 18px;border-radius:23px;background:var(--green);color:#fff;font-weight:700}
+.btn.alt{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.btn.danger{background:#fff;color:var(--danger);border:1.5px solid var(--danger)}
+.btn.sm{height:40px;min-height:40px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.5}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools .f{margin:0;flex:1;min-width:150px}
+.tools select.f{flex:none;min-width:0;width:auto;max-width:48%}
+.chk{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--green)}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;border-radius:10px;padding:2px 9px}
+.badge.ok{background:#E3F2E8;color:#1b6a3a}
+.badge.due{background:#FFF1D0;color:#8a5a00}
+.sw{position:relative;width:56px;height:44px;flex:none}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;left:2px;right:2px;top:7px;height:30px;border-radius:15px;background:#cfcabd;transition:.15s}
+.sw span:before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s}
+.sw input:checked+span{background:var(--green)}
+.sw input:checked+span:before{transform:translateX(24px)}
+.sw input:focus-visible+span{outline:2px solid var(--accent)}
+
+/* ---- Dishes ---- */
+.drow,.crow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}
+.thumb{width:60px;height:60px;flex:none;border-radius:8px;overflow:hidden;background:#F1EEE3;display:flex;align-items:center;justify-content:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.noimg{font-size:11.5px;font-weight:700;background:#FFF1D0;color:#8a5a00;border-radius:8px;padding:3px 6px;text-align:center;line-height:1.2}
+.noimg.big{font-size:14px;padding:30px 20px}
+.dmain{flex:1;min-width:0}
+.dmain b{display:block;line-height:1.25}
+.dmain small,.cn small{color:var(--muted)}
+.crow .cn{flex:1;min-width:0;padding-left:6px}
+.crow .cn b{display:block}
+.crow button{min-width:44px;font-weight:600;font-size:14px;border-radius:10px;padding:0 8px}
+.crow button:disabled{opacity:.3}
+.crow button.danger{color:var(--danger)}
+
+/* ---- Modal ---- */
+#modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);overflow-y:auto;padding:12px}
+#mbox{background:#fff;border-radius:16px;max-width:520px;margin:0 auto;padding:6px 16px 18px}
+#mbox h2{font:700 21px Georgia,"Times New Roman",serif;padding-top:10px}
+#m-img{margin-top:8px;border-radius:10px;overflow:hidden;background:#F1EEE3;text-align:center;max-height:240px}
+#m-img img{margin:0 auto;max-height:240px;object-fit:contain}
+.mrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mfoot{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.mfoot .btn{flex:1}
+
+/* ---- Orders ---- */
+.ocard{background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px}
+.ocard.s-preparing{border-left-color:#2f7fd1}
+.ocard.s-ready{border-left-color:#2e9e5b}
+.ocard.s-done{border-left-color:#bbb;opacity:.65}
+.ohead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.oid{font:700 19px Georgia,"Times New Roman",serif}
+.ohead span{color:var(--muted);font-size:13.5px}
+.ocard ul{list-style:none;margin:8px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:6px 0}
+.ocard li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.otot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:18px}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat button{border:1.5px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;padding:0 2px;background:#fff}
+.stat button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.oact{display:flex;gap:8px;margin-top:8px}
+.oact .btn{flex:1}
+a{color:var(--green)}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:70;max-width:92%;text-align:center}
+
+/* ---- Print slip (shown only when printing) ---- */
+#slip{display:none}
+@media print{
+  body>*:not(#slip){display:none!important}
+  #slip{display:block;width:72mm;font:12px/1.35 "Courier New",monospace;color:#000}
+  #slip h2{font-size:16px;text-align:center}
+  #slip table{width:100%;border-collapse:collapse}
+  #slip td{padding:1px 0;vertical-align:top}
+  #slip .r{text-align:right;white-space:nowrap}
+  #slip hr{border:0;border-top:1px dashed #000;margin:6px 0}
+  #slip .tot{font-size:15px;font-weight:700}
+  @page{margin:3mm}
+}
+</style>
+</head>
+<body>
+
+<p id="boot">Loading…</p>
+
+<!-- ===== Sign in (password only) ===== -->
+<div id="login" hidden>
+  <h1>Admin sign-in</h1>
+  <p>Enter your admin password.</p>
+  <form id="loginform">
+    <input class="f" id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+    <div class="hint" id="loginerr" style="color:var(--danger);font-weight:600" hidden></div>
+    <button class="btn" id="loginbtn" type="submit" style="width:100%;margin-top:14px">Sign in</button>
+  </form>
+</div>
+
+<!-- ===== Main app ===== -->
+<div id="app" hidden>
+  <header id="ahead"><b id="acafe">Admin</b><span id="snote" hidden>Tap anywhere once to turn on order sound</span><button id="logout">Sign out</button></header>
+  <nav id="atabs">
+    <button data-p="dishes">Dishes</button>
+    <button data-p="categories">Categories</button>
+    <button data-p="settings">Settings</button>
+    <button data-p="orders">Orders<i id="newcount" hidden></i></button>
+  </nav>
+  <main>
+    <!-- Dishes -->
+    <section id="p-dishes" hidden>
+      <div class="tools">
+        <input class="f" id="dq" type="search" placeholder="Search dishes" aria-label="Search dishes">
+        <select class="f" id="dcat" aria-label="Filter by category"></select>
+      </div>
+      <div class="tools">
+        <label class="chk"><input type="checkbox" id="dnoimg"> Dishes without images</label>
+        <button class="btn sm" id="d-add" style="margin-left:auto">+ Add dish</button>
+      </div>
+      <p class="hint" id="dcount"></p>
+      <p class="hint">Use the switch on a dish to mark it available (on) or sold out (off).</p>
+      <div id="dlist"></div>
+      <div class="tools" style="margin-top:16px">
+        <button class="btn alt sm" id="d-import">Import menu.json</button>
+        <button class="btn alt sm" id="d-export">Export menu</button>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="p-categories" hidden>
+      <div class="tools"><input class="f" id="cname" placeholder="New category name" aria-label="New category name"><button class="btn sm" id="c-add">Add</button></div>
+      <p class="hint">Use ▲ ▼ to change the order shown to customers.</p>
+      <div id="clist"></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="p-settings" hidden>
+      <div id="sform"></div>
+      <button class="btn" id="s-save" style="width:100%;margin-top:18px">Save settings</button>
+    </section>
+
+    <!-- Orders -->
+    <section id="p-orders" hidden>
+      <div class="tools"><label class="chk"><input type="checkbox" id="otoday" checked> Today only</label><span class="hint" id="ocount" style="margin-left:auto"></span></div>
+      <div id="olist"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== Add / edit dish ===== -->
+<div id="modal" hidden>
+  <div id="mbox" role="dialog" aria-modal="true">
+    <h2 id="m-title">Edit dish</h2>
+    <label>Name<input class="f" id="m-name"></label>
+    <label>Description (optional)<textarea class="f" id="m-desc"></textarea></label>
+    <label>Price<input class="f" id="m-price" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>Category<select class="f" id="m-cat"></select></label>
+    <label class="chk" style="margin-top:12px"><input type="checkbox" id="m-av"> Available (untick = sold out)</label>
+    <div class="lbl">Photo (optional)</div>
+    <div id="m-img"></div>
+    <div class="mrow">
+      <button class="btn alt sm" id="m-up" type="button">Upload photo</button>
+      <button class="btn danger sm" id="m-rm" type="button">Remove photo</button>
+    </div>
+    <input type="file" id="m-file" accept="image/*" hidden>
+    <div class="hint" id="m-upmsg" hidden>Uploading… please wait.</div>
+    <div class="mfoot">
+      <button class="btn" id="m-save" type="button">Save</button>
+      <button class="btn alt" id="m-cancel" type="button">Cancel</button>
+      <button class="btn danger" id="m-del" type="button">Delete dish</button>
+    </div>
+  </div>
+</div>
+
+<div id="slip"></div>
+<div id="toast" hidden></div>
+
+<script type="module">
+import {firebaseConfig, cloudinary, adminEmail, defaultSettings, theme} from "./config.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut}
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore, collection, doc, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, query, orderBy, limit}
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const round2 = n => Math.round(n * 100) / 100;
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "category";
+Object.entries(theme).forEach(([k, v]) => document.documentElement.style.setProperty("--" + k, v));
+
+let toastTimer;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 4000); }
+const thumb = (u, w = 120) => (u.includes("res.cloudinary.com") && u.includes("/upload/"))
+  ? u.replace("/upload/", `/upload/f_auto,q_auto,w_${w},h_${w},c_fill/`) : u;
+const money = n => { n = round2(+n || 0); return (settings.currency || "₹") + (Number.isInteger(n) ? n : n.toFixed(2)); };
+function fireMsg(e){
+  console.error(e);
+  const c = e && e.code || "";
+  if(c.includes("permission-denied")) return "Not allowed. Check that you're signed in and that your Firestore rules allow the admin to write.";
+  if(c.includes("unavailable") || !navigator.onLine) return "No connection. Check your internet and try again.";
+  return (e && e.message) || "Something went wrong. Please try again.";
+}
+// Run an action; show a friendly message if it fails
+async function safe(fn){
+  if(!navigator.onLine) return toast("You're offline. Connect to the internet and try again.");
+  try{ return await fn(); }catch(e){ toast(fireMsg(e)); }
+}
+
+/* ---------- Firebase ---------- */
+const configured = !/^PASTE_/.test(firebaseConfig.apiKey) && !/^PASTE_/.test(firebaseConfig.projectId);
+let auth, db, unsubs = [];
+let settings = {...defaultSettings}, cats = [], dishes = [], orders = [];
+let firstOrders = true, settingsDirty = false;
+
+if(!configured){
+  $("#boot").textContent = "Not set up yet. Open config.js and paste your Firebase details (see README).";
+}else{
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app); db = getFirestore(app);
+  // Firebase keeps you signed in on this device until you tap "Sign out"
+  onAuthStateChanged(auth, user => {
+    $("#boot").hidden = true;
+    if(user){ $("#login").hidden = true; $("#app").hidden = false; startListening(); }
+    else{ stopListening(); $("#app").hidden = true; $("#login").hidden = false; }
+  });
+}
+
+function authMsg(e){
+  switch(e && e.code){
+    case "auth/invalid-credential": case "auth/wrong-password": case "auth/invalid-login-credentials": return "Wrong password. Please try again.";
+    case "auth/user-not-found": return "The admin user wasn't found. Check that adminEmail in config.js matches the user in Firebase.";
+    case "auth/too-many-requests": return "Too many tries. Please wait a few minutes and try again.";
+    case "auth/network-request-failed": return "No internet connection.";
+    case "auth/unauthorized-domain": return "This website address isn't authorized in Firebase yet (see README, step: authorize your domain).";
+    case "auth/operation-not-allowed": return "Email/Password sign-in is turned off in Firebase > Authentication > Sign-in method.";
+    default: return "Couldn't sign in. " + ((e && e.message) || "");
+  }
+}
+$("#loginform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pw = $("#pw").value, err = $("#loginerr"), btn = $("#loginbtn");
+  err.hidden = true;
+  if(!pw){ err.textContent = "Please enter the password."; err.hidden = false; return; }
+  btn.disabled = true; btn.textContent = "Signing in…";
+  try{ await signInWithEmailAndPassword(auth, adminEmail, pw); $("#pw").value = ""; }
+  catch(ex){ err.textContent = authMsg(ex); err.hidden = false; }
+  btn.disabled = false; btn.textContent = "Sign in";
+});
+$("#logout").addEventListener("click", () => signOut(auth));
+
+function startListening(){
+  if(unsubs.length) return;
+  firstOrders = true;
+  const bad = e => toast(fireMsg(e));
+  unsubs.push(
+    onSnapshot(doc(db, "settings", "main"), s => {
+      settings = {...defaultSettings, ...(s.exists() ? s.data() : {})};
+      $("#acafe").textContent = (settings.cafeName || "Admin") + " · Admin";
+      if(!settingsDirty) fillSettings();
+      renderOrders();
+    }, bad),
+    onSnapshot(collection(db, "categories"), s => {
+      cats = s.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      renderDishes(); renderCats();
+    }, bad),
+    onSnapshot(collection(db, "dishes"), s => {
+      dishes = s.docs.map(d => ({id:d.id, ...d.data()}));
+      renderDishes(); renderCats();
+    }, bad),
+    onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc"), limit(300)), s => {
+      orders = s.docs.map(d => ({id:d.id, ...d.data()}));
+      let fresh = 0;
+      s.docChanges().forEach(c => { if(c.type === "added" && !firstOrders && (c.doc.data().status || "new") === "new") fresh++; });
+      firstOrders = false;
+      renderOrders();
+      if(fresh){ beep(); toast(fresh === 1 ? "New order received!" : fresh + " new orders received!"); if(navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+    }, bad)
+  );
+  show(sessionStorage.getItem("adminTab") || "orders");
+}
+function stopListening(){ unsubs.forEach(u => u()); unsubs = []; dishes = []; cats = []; orders = []; }
+
+/* ---------- Tabs ---------- */
+function show(p){
+  try{ sessionStorage.setItem("adminTab", p); }catch{}
+  ["dishes", "categories", "settings", "orders"].forEach(k => $("#p-" + k).hidden = k !== p);
+  document.querySelectorAll("#atabs button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+}
+$("#atabs").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if(b) show(b.dataset.p); });
+
+/* ---------- Order sound ---------- */
+// Browsers only allow sound after the user taps the page once.
+let actx;
+function unlock(){
+  if(!actx){ try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch{} }
+  if(actx && actx.state === "suspended") actx.resume();
+  $("#snote").hidden = !!actx && actx.state === "running";
+}
+["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, unlock, {passive:true}));
+setTimeout(() => { $("#snote").hidden = !!actx && actx.state === "running"; }, 800);
+function beep(){
+  if(!actx || actx.state !== "running") return;
+  [0, .35, .7].forEach(t => {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.value = 880; o.connect(g); g.connect(actx.destination);
+    const s = actx.currentTime + t;
+    g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.5, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .25);
+    o.start(s); o.stop(s + .27);
+  });
+}
+
+/* ---------- Image upload (Cloudinary, unsigned) ---------- */
+// Shrinks the photo first so uploads are fast on slow networks
+function shrink(file, max = 900){
+  return new Promise(res => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(u);
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => res(b || file), "image/jpeg", .82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); res(file); };
+    img.src = u;
+  });
+}
+async function uploadImage(file){
+  if(/^PASTE_/.test(cloudinary.cloudName) || /^PASTE_/.test(cloudinary.uploadPreset))
+    throw new Error("Photo upload isn't set up yet. Add cloudName and uploadPreset in config.js.");
+  if(!file.type.startsWith("image/")) throw new Error("Please choose a photo (JPG or PNG).");
+  if(!navigator.onLine) throw new Error("You're offline. Connect to the internet and try again.");
+  const blob = await shrink(file);
+  const fd = new FormData(); fd.append("file", blob, "photo.jpg"); fd.append("upload_preset", cloudinary.uploadPreset);
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+  try{
+    const r = await fetch(`https://api.cloudinary.com/v1_1/${cloudinary.cloudName}/image/upload`, {method:"POST", body:fd, signal:ctl.signal});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || !j.secure_url) throw new Error(j.error && j.error.message ? "Cloudinary says: " + j.error.message : "Upload failed. Please try again.");
+    return j.secure_url;
+  }catch(e){
+    if(e.name === "AbortError") throw new Error("Upload took too long. Try again on a better connection.");
+    if(e instanceof TypeError) throw new Error("Upload failed. Check your internet connection.");
+    throw e;
+  }finally{ clearTimeout(timer); }
+}
+
+/* ======================= DISHES ======================= */
+function renderDishes(){
+  const sel = $("#dcat"), cur = sel.value;
+  sel.innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  sel.value = cats.some(c => c.id === cur) ? cur : "";
+  const q = $("#dq").value.trim().toLowerCase(), cf = sel.value, ni = $("#dnoimg").checked;
+  const ci = Object.fromEntries(cats.map((c, i) => [c.id, i])), cn = Object.fromEntries(cats.map(c => [c.id, c.name]));
+  const list = dishes
+    .filter(d => (!q || (d.name + " " + (d.description || "")).toLowerCase().includes(q)) && (!cf || d.categoryId === cf) && (!ni || !d.image))
+    .sort((a, b) => (ci[a.categoryId] ?? 99) - (ci[b.categoryId] ?? 99) || (a.order ?? 0) - (b.order ?? 0));
+  $("#dcount").textContent = `${list.length} of ${dishes.length} dishes · ${dishes.filter(d => !d.image).length} without images`;
+  $("#dlist").innerHTML = list.length ? list.map(d => `<div class="drow" data-id="${esc(d.id)}">
+      <div class="thumb">${d.image ? `<img src="${esc(thumb(d.image))}" alt="" loading="lazy" decoding="async">` : `<span class="noimg">No image</span>`}</div>
+      <div class="dmain"><b>${esc(d.name)}</b><small>${esc(cn[d.categoryId] || "No category")} · ${money(d.price)}</small></div>
+      <label class="sw" style="margin:0"><input type="checkbox" data-av aria-label="Available: ${esc(d.name)}"${d.available !== false ? " checked" : ""}><span></span></label>
+      <button class="btn alt sm" data-edit>Edit</button></div>`).join("")
+    : `<p class="empty">${dishes.length ? "No dishes match." : "No dishes yet. Tap “Import menu.json” below or “+ Add dish”."}</p>`;
+}
+["input", "change"].forEach(ev => { $("#dq").addEventListener(ev, renderDishes); $("#dcat").addEventListener(ev, renderDishes); $("#dnoimg").addEventListener(ev, renderDishes); });
+$("#dlist").addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if(b) openModal(b.closest(".drow").dataset.id); });
+$("#dlist").addEventListener("change", e => {
+  const t = e.target.closest("[data-av]"); if(!t) return;
+  const id = t.closest(".drow").dataset.id;
+  safe(() => updateDoc(doc(db, "dishes", id), {available:t.checked}));
+});
+$("#d-add").addEventListener("click", () => openModal(null));
+
+/* ----- Add / edit dish window ----- */
+let draft = null;
+function showImg(){
+  $("#m-img").innerHTML = draft.image ? `<img src="${esc(thumb(draft.image, 500))}" alt="Dish photo">` : `<div class="noimg big">No image</div>`;
+  $("#m-up").textContent = draft.image ? "Replace photo" : "Upload photo";
+  $("#m-rm").hidden = !draft.image;
+}
+function openModal(id){
+  const d = id ? dishes.find(x => x.id === id) : null;
+  draft = {id:d ? d.id : null, image:d ? (d.image || "") : ""};
+  $("#m-title").textContent = d ? "Edit dish" : "Add dish";
+  $("#m-name").value = d ? d.name : ""; $("#m-desc").value = d ? (d.description || "") : "";
+  $("#m-price").value = d ? d.price : "";
+  const first = $("#dcat").value;
+  $("#m-cat").innerHTML = cats.length ? cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("") : `<option value="">Add a category first</option>`;
+  $("#m-cat").value = d && cats.some(c => c.id === d.categoryId) ? d.categoryId : (first || (cats[0] && cats[0].id) || "");
+  $("#m-av").checked = d ? d.available !== false : true;
+  $("#m-del").hidden = !d; $("#m-upmsg").hidden = true; showImg();
+  $("#modal").hidden = false; document.body.classList.add("lock"); $("#modal").scrollTop = 0;
+}
+function closeModal(){ $("#modal").hidden = true; document.body.classList.remove("lock"); draft = null; }
+$("#m-cancel").addEventListener("click", closeModal);
+$("#m-up").addEventListener("click", () => $("#m-file").click());
+$("#m-rm").addEventListener("click", () => { draft.image = ""; showImg(); });
+$("#m-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  $("#m-upmsg").hidden = false; $("#m-up").disabled = true;
+  try{ draft.image = await uploadImage(f); showImg(); toast("Photo uploaded. Tap Save to keep it."); }
+  catch(err){ toast(err.message || "Upload failed. Please try again."); }
+  $("#m-upmsg").hidden = true; $("#m-up").disabled = false;
+});
+$("#m-save").addEventListener("click", () => {
+  const name = $("#m-name").value.trim(), price = parseFloat($("#m-price").value), categoryId = $("#m-cat").value;
+  if(!name) return toast("Please enter the dish name.");
+  if(!(price >= 0)) return toast("Please enter a valid price.");
+  if(!categoryId) return toast("Please choose a category (add one in the Categories tab first).");
+  const data = {name, description:$("#m-desc").value.trim(), price, categoryId, available:$("#m-av").checked, image:draft.image};
+  safe(async () => {
+    if(draft.id) await updateDoc(doc(db, "dishes", draft.id), data);
+    else{
+      const orders_ = dishes.filter(d => d.categoryId === categoryId).map(d => d.order ?? 0);
+      data.order = orders_.length ? Math.max(...orders_) + 1 : 0;
+      await addDoc(collection(db, "dishes"), data);
+    }
+    closeModal(); toast("Saved.");
+  });
+});
+$("#m-del").addEventListener("click", () => {
+  const d = dishes.find(x => x.id === draft.id); if(!d) return;
+  if(!confirm(`Delete "${d.name}"? This cannot be undone.`)) return;
+  safe(async () => { await deleteDoc(doc(db, "dishes", d.id)); closeModal(); toast("Dish deleted."); });
+});
+
+/* ----- Import / export ----- */
+$("#d-import").addEventListener("click", async () => {
+  if(!confirm("Load the menu from menu.json into your database?\n\nDishes that already exist (same ID) get their name, price and category refreshed. Photos and sold-out switches are kept.")) return;
+  safe(async () => {
+    const r = await fetch("menu.json", {cache:"no-store"});
+    if(!r.ok) throw new Error("menu.json was not found next to admin.html.");
+    const m = await r.json();
+    const ops = [];
+    (m.categories || []).forEach((c, i) => ops.push([doc(db, "categories", c.id), {name:c.name, order:c.order ?? i}]));
+    (m.dishes || []).forEach((d, i) => {
+      const data = {name:d.name, price:Number(d.price), categoryId:d.categoryId, order:d.order ?? i};
+      if(d.description) data.description = d.description;
+      if(d.image) data.image = d.image;
+      if(typeof d.available === "boolean") data.available = d.available;
+      ops.push([doc(db, "dishes", d.id || "dish-" + String(i + 1).padStart(3, "0")), data]);
+    });
+    for(let i = 0; i < ops.length; i += 400){
+      const b = writeBatch(db); ops.slice(i, i + 400).forEach(([ref, data]) => b.set(ref, data, {merge:true})); await b.commit();
+    }
+    toast(`Imported ${(m.dishes || []).length} dishes in ${(m.categories || []).length} categories.`);
+  });
+});
+$("#d-export").addEventListener("click", () => {
+  const out = {
+    exportedAt:new Date().toISOString(),
+    categories:cats.map(c => ({id:c.id, name:c.name, order:c.order ?? 0})),
+    dishes:dishes.map(d => ({id:d.id, name:d.name, description:d.description || "", price:d.price, categoryId:d.categoryId, order:d.order ?? 0, available:d.available !== false, image:d.image || ""}))
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type:"application/json"}));
+  a.download = `menu-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast("Backup downloaded.");
+});
+
+/* ======================= CATEGORIES ======================= */
+function renderCats(){
+  const n = {}; dishes.forEach(d => n[d.categoryId] = (n[d.categoryId] || 0) + 1);
+  $("#clist").innerHTML = cats.length ? cats.map((c, i) => `<div class="crow" data-id="${esc(c.id)}">
+      <div class="cn"><b>${esc(c.name)}</b><small>${n[c.id] || 0} dishes</small></div>
+      <button data-c="up" aria-label="Move up"${i ? "" : " disabled"}>▲</button>
+      <button data-c="down" aria-label="Move down"${i < cats.length - 1 ? "" : " disabled"}>▼</button>
+      <button data-c="ren">Rename</button><button data-c="del" class="danger">Delete</button></div>`).join("")
+    : `<p class="empty">No categories yet. Add one above, or import menu.json in the Dishes tab.</p>`;
+}
+$("#c-add").addEventListener("click", () => {
+  const name = $("#cname").value.trim(); if(!name) return toast("Please type a category name.");
+  safe(async () => {
+    let id = slug(name); if(cats.some(c => c.id === id)) id += "-" + Math.random().toString(36).slice(2, 5);
+    await setDoc(doc(db, "categories", id), {name, order:cats.length ? Math.max(...cats.map(c => c.order ?? 0)) + 1 : 0});
+    $("#cname").value = ""; toast("Category added.");
+  });
+});
+$("#clist").addEventListener("click", e => {
+  const b = e.target.closest("[data-c]"); if(!b) return;
+  const id = b.closest(".crow").dataset.id, i = cats.findIndex(c => c.id === id), c = cats[i], a = b.dataset.c;
+  if(a === "up" || a === "down"){
+    const j = i + (a === "up" ? -1 : 1); if(j < 0 || j >= cats.length) return;
+    const arr = [...cats]; [arr[i], arr[j]] = [arr[j], arr[i]];
+    safe(async () => { const w = writeBatch(db); arr.forEach((x, k) => w.update(doc(db, "categories", x.id), {order:k})); await w.commit(); });
+  }else if(a === "ren"){
+    const name = (prompt("New name for this category:", c.name) || "").trim(); if(!name || name === c.name) return;
+    safe(() => updateDoc(doc(db, "categories", id), {name}));
+  }else if(a === "del"){
+    const count = dishes.filter(d => d.categoryId === id).length;
+    if(count) return alert(`"${c.name}" still has ${count} dish${count === 1 ? "" : "es"}. Move or delete those dishes first.`);
+    if(confirm(`Delete the category "${c.name}"?`)) safe(() => deleteDoc(doc(db, "categories", id)));
+  }
+});
+
+/* ======================= SETTINGS ======================= */
+const FIELDS = [
+  ["cafeName", "Cafe name", "text"],
+  ["logoUrl", "Logo URL (optional)", "logo"],
+  ["upiId", "UPI ID (e.g. cafename@okhdfcbank)", "text"],
+  ["whatsapp", "WhatsApp number with country code (e.g. 919876543210)", "tel"],
+  ["offerText", "Offers banner text", "text"],
+  ["offerOn", "Show the offers banner", "check"],
+  ["openingMessage", "Opening message (shown under the cafe name)", "text"],
+  ["currency", "Currency symbol", "text"],
+  ["acceptingOrders", "Accepting orders (untick to pause ordering)", "check"],
+  ["chargePercent", "GST / service charge % (0 = none)", "number"],
+  ["chargeLabel", "Name of that charge (e.g. GST)", "text"]
+];
+$("#sform").innerHTML = FIELDS.map(([k, label, type]) => type === "check"
+  ? `<label class="chk" style="margin-top:14px"><input type="checkbox" id="s-${k}"> ${esc(label)}</label>`
+  : `<label>${esc(label)}<input class="f" id="s-${k}" type="${type === "logo" ? "url" : type}"${type === "number" ? ' min="0" max="100" step="any" inputmode="decimal"' : ""}${type === "tel" ? ' inputmode="numeric"' : ""}></label>`
+    + (type === "logo" ? `<div class="mrow"><button class="btn alt sm" id="s-logoup" type="button">Upload logo</button><input type="file" id="s-logofile" accept="image/*" hidden></div>` : "")
+).join("");
+function fillSettings(){
+  FIELDS.forEach(([k, , type]) => { const el = $("#s-" + k); if(type === "check") el.checked = settings[k] !== false && !!settings[k]; else el.value = settings[k] ?? ""; });
+  settingsDirty = false;
+}
+$("#p-settings").addEventListener("input", () => settingsDirty = true);
+$("#p-settings").addEventListener("change", () => settingsDirty = true);
+$("#s-logoup").addEventListener("click", () => $("#s-logofile").click());
+$("#s-logofile").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  toast("Uploading logo…");
+  try{ $("#s-logoUrl").value = await uploadImage(f); settingsDirty = true; toast("Logo uploaded. Tap Save settings to keep it."); }
+  catch(err){ toast(err.message || "Upload failed."); }
+});
+$("#s-save").addEventListener("click", () => {
+  const data = {};
+  FIELDS.forEach(([k, , type]) => {
+    const el = $("#s-" + k);
+    data[k] = type === "check" ? el.checked : type === "number" ? (parseFloat(el.value) || 0) : type === "tel" ? el.value.replace(/\D/g, "") : el.value.trim();
+  });
+  if(!data.cafeName) return toast("Please enter the cafe name.");
+  if(data.chargePercent < 0 || data.chargePercent > 100) return toast("The charge % must be between 0 and 100.");
+  if(!data.currency) data.currency = "₹";
+  safe(async () => { await setDoc(doc(db, "settings", "main"), data, {merge:true}); settingsDirty = false; toast("Settings saved."); });
+});
+
+/* ======================= ORDERS (counter) ======================= */
+const STATUS = [["new", "New"], ["preparing", "Preparing"], ["ready", "Ready"], ["done", "Done"]];
+const when = o => o.createdAt && o.createdAt.toDate ? o.createdAt.toDate() : new Date();
+function renderOrders(){
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const today = $("#otoday").checked;
+  const list = orders.filter(o => !today || when(o) >= start);
+  const fresh = orders.filter(o => (o.status || "new") === "new").length;
+  $("#newcount").textContent = fresh; $("#newcount").hidden = !fresh;
+  document.title = (fresh ? `(${fresh}) ` : "") + "Admin";
+  $("#ocount").textContent = `${list.length} order${list.length === 1 ? "" : "s"}`;
+  $("#olist").innerHTML = list.length ? list.map(o => {
+    const st = o.status || "new", d = when(o);
+    return `<article class="ocard s-${esc(st)}" data-id="${esc(o.id)}">
+      <div class="ohead"><span class="oid">${esc(o.orderId || o.id)}</span><span>${d.toLocaleDateString("en-IN", {day:"numeric", month:"short"})}, ${d.toLocaleTimeString("en-IN", {hour:"numeric", minute:"2-digit"})}</span></div>
+      <div><b>${esc(o.name)}</b> · <a href="tel:${esc(o.mobile)}">${esc(o.mobile)}</a></div>
+      <div>${o.type === "Dine-in" ? "Dine-in · Table " + esc(o.table) : "Takeaway · " + esc(o.address)}</div>
+      <ul>${(o.items || []).map(i => `<li><span>${esc(i.qty)} × ${esc(i.name)}</span><span>${money(i.price * i.qty)}</span></li>`).join("")}</ul>
+      <div class="otot"><b>${money(o.total)}</b><span class="badge ${o.paid ? "ok" : "due"}">${o.payment === "UPI" ? "UPI" : "At counter"} · ${o.paid ? "Paid" : "Not paid"}</span></div>
+      <div class="stat">${STATUS.map(([k, l]) => `<button data-st="${k}" class="${st === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div class="oact"><button class="btn alt sm" data-paid>${o.paid ? "Undo payment" : "Mark payment received"}</button><button class="btn alt sm" data-print>Print slip</button></div>
+    </article>`;
+  }).join("") : `<p class="empty">${today ? "No orders yet today. New orders appear here by themselves." : "No orders yet."}</p>`;
+}
+$("#otoday").addEventListener("change", renderOrders);
+$("#olist").addEventListener("click", e => {
+  const card = e.target.closest(".ocard"); if(!card) return;
+  const o = orders.find(x => x.id === card.dataset.id); if(!o) return;
+  const st = e.target.closest("[data-st]");
+  if(st) safe(() => updateDoc(doc(db, "orders", o.id), {status:st.dataset.st}));
+  else if(e.target.closest("[data-paid]")) safe(() => updateDoc(doc(db, "orders", o.id), {paid:!o.paid}));
+  else if(e.target.closest("[data-print]")) printSlip(o);
+});
+function printSlip(o){
+  const items = o.items || [];
+  const sum = items.reduce((s, i) => s + i.price * i.qty, 0), extra = round2((+o.total || 0) - sum);
+  const d = when(o);
+  $("#slip").innerHTML = `<h2>${esc(settings.cafeName)}</h2>
+    <p style="text-align:center">Order ${esc(o.orderId || o.id)}<br>${d.toLocaleString("en-IN", {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}</p><hr>
+    <p>${esc(o.name)} · ${esc(o.mobile)}<br>${o.type === "Dine-in" ? "DINE-IN · Table " + esc(o.table) : "TAKEAWAY<br>" + esc(o.address)}</p><hr>
+    <table>${items.map(i => `<tr><td>${esc(i.qty)} x ${esc(i.name)}</td><td class="r">${money(i.price * i.qty)}</td></tr>`).join("")}
+    ${extra > 0.005 ? `<tr><td>${esc(settings.chargeLabel || "Charges")}</td><td class="r">${money(extra)}</td></tr>` : ""}</table><hr>
+    <p class="tot">TOTAL ${money(o.total)}</p>
+    <p>Payment: ${o.payment === "UPI" ? "UPI" : "At counter"} - ${o.paid ? "PAID" : "NOT PAID"}</p><p style="text-align:center">Thank you!</p>`;
+  window.print();
+}
+</script>
+</body>
+</html>
