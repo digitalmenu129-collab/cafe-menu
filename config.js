@@ -16,6 +16,7 @@ export const firebaseConfig = {
   appId: "1:813734516915:web:ab65c376f0a5abb37678c6"
 };
 
+
 /* 2) CLOUDINARY (for dish photos)
    cloudName    : shown at the top of your Cloudinary dashboard
    uploadPreset : Settings > Upload > Upload presets (signing mode: Unsigned) */
@@ -24,11 +25,12 @@ export const cloudinary = {
   uploadPreset: "cafe-menu"
 };
 
-/* 3) ADMIN LOGIN
-   Must be the same email as the user you created in Firebase >
-   Authentication > Users (and the one in your Firestore rules).
-   On the admin page you only type the password. */
+/* 3) LOGINS
+   Each email must match a user in Firebase > Authentication > Users
+   (and your Firestore rules). Passwords are set in Firebase only.
+   NEVER write a password in this file: anyone can read it. */
 export const adminEmail = "digitalmenu129@gmail.com";
+export const staffEmail = "digitalmenu129+staff@gmail.com";
 
 /* 4) DEFAULT SETTINGS
    Shown until you save your own values in Admin > Settings.
@@ -36,8 +38,8 @@ export const adminEmail = "digitalmenu129@gmail.com";
 export const defaultSettings = {
   cafeName: "Pramod Pizza Point",
   logoUrl: "",                        // link to your logo image (optional)
-  upiId: "8827275964@ybl",            // your UPI ID, e.g. name@bank
-  whatsapp: "918827275964",           // with country code, e.g. 919876543210
+  upiId: "8827275964@ybl",                          // e.g. cafename@okhdfcbank
+  whatsapp: "918827275964",                       // with country code, e.g. 919876543210
   offerText: "",                      // text of the offers banner
   offerOn: false,                     // true = show the banner
   openingMessage: "Fresh and hot, made to order",
