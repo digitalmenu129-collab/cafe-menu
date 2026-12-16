@@ -1,115 +1,1391 @@
 {
-  "categories": [
-    {"id": "sweet-corn-glass", "name": "Sweet Corn Glass", "order": 0},
-    {"id": "finger-garlic-bread", "name": "Finger & Garlic Bread", "order": 1},
-    {"id": "maggi", "name": "Maggi", "order": 2},
-    {"id": "sandwich", "name": "Sandwich", "order": 3},
-    {"id": "momo-s", "name": "Momo's", "order": 4},
-    {"id": "hand-made-pizza", "name": "Hand Made Pizza", "order": 5}
-  ],
-  "dishes": [
-    {"id": "dish-001", "name": "Butter Sweet Corn", "price": 50, "categoryId": "sweet-corn-glass", "order": 0},
-    {"id": "dish-002", "name": "Masala Sweet Corn", "price": 60, "categoryId": "sweet-corn-glass", "order": 1},
-    {"id": "dish-003", "name": "Veg. Sweet Corn", "price": 70, "categoryId": "sweet-corn-glass", "order": 2},
-    {"id": "dish-004", "name": "Masala Finger - Small", "price": 60, "categoryId": "finger-garlic-bread", "order": 3},
-    {"id": "dish-005", "name": "Masala Finger - Large", "price": 100, "categoryId": "finger-garlic-bread", "order": 4},
-    {"id": "dish-006", "name": "Cheese Finger", "price": 130, "categoryId": "finger-garlic-bread", "order": 5},
-    {"id": "dish-007", "name": "Cheese Special Loded", "price": 150, "categoryId": "finger-garlic-bread", "order": 6},
-    {"id": "dish-008", "name": "Cheese Gralic Bread", "price": 130, "categoryId": "finger-garlic-bread", "order": 7},
-    {"id": "dish-009", "name": "Cheese Stuff Bread", "price": 180, "categoryId": "finger-garlic-bread", "order": 8},
-    {"id": "dish-010", "name": "Veg. Maggi", "price": 50, "categoryId": "maggi", "order": 9},
-    {"id": "dish-011", "name": "Masala Maggi", "price": 70, "categoryId": "maggi", "order": 10},
-    {"id": "dish-012", "name": "Cheese Maggi", "price": 80, "categoryId": "maggi", "order": 11},
-    {"id": "dish-013", "name": "Corn Maggi", "price": 90, "categoryId": "maggi", "order": 12},
-    {"id": "dish-014", "name": "Panner Maggi", "price": 100, "categoryId": "maggi", "order": 13},
-    {"id": "dish-015", "name": "Veg. Grill Sandwich", "price": 60, "categoryId": "sandwich", "order": 14},
-    {"id": "dish-016", "name": "Masala Grill Sandwich", "price": 70, "categoryId": "sandwich", "order": 15},
-    {"id": "dish-017", "name": "Masala Panner Grill Sandwich", "price": 80, "categoryId": "sandwich", "order": 16},
-    {"id": "dish-018", "name": "Cheese Grill Sandwich", "price": 100, "categoryId": "sandwich", "order": 17},
-    {"id": "dish-019", "name": "Corn Cheese Grill Sandwich", "price": 110, "categoryId": "sandwich", "order": 18},
-    {"id": "dish-020", "name": "Steam Veg. Momos (5 Pcs.)", "price": 30, "categoryId": "momo-s", "order": 19},
-    {"id": "dish-021", "name": "Steam Veg. Momos (10 Pcs.)", "price": 60, "categoryId": "momo-s", "order": 20},
-    {"id": "dish-022", "name": "Veg. Momos Fry (5 Pcs.)", "price": 40, "categoryId": "momo-s", "order": 21},
-    {"id": "dish-023", "name": "Veg. Momos Fry (10 Pcs.)", "price": 70, "categoryId": "momo-s", "order": 22},
-    {"id": "dish-024", "name": "Paneer Fry Momos (5 Pcs.)", "price": 50, "categoryId": "momo-s", "order": 23},
-    {"id": "dish-025", "name": "Paneer Fry Momos (10 Pcs.)", "price": 90, "categoryId": "momo-s", "order": 24},
-    {"id": "dish-026", "name": "Steam Paneer Momos (5 Pcs.)", "price": 40, "categoryId": "momo-s", "order": 25},
-    {"id": "dish-027", "name": "Steam Paneer Momos (10 Pcs.)", "price": 70, "categoryId": "momo-s", "order": 26},
-    {"id": "dish-028", "name": "Afghani Veg. Momos (4 Pcs.)", "price": 70, "categoryId": "momo-s", "order": 27},
-    {"id": "dish-029", "name": "Afghani Veg. Momos (8 Pcs.)", "price": 120, "categoryId": "momo-s", "order": 28},
-    {"id": "dish-030", "name": "Afghani Panner Momos (4 Pcs.)", "price": 80, "categoryId": "momo-s", "order": 29},
-    {"id": "dish-031", "name": "Afghani Panner Momos (8 Pcs.)", "price": 150, "categoryId": "momo-s", "order": 30},
-    {"id": "dish-032", "name": "Cheese Corn Momos (6 Pcs.)", "price": 100, "categoryId": "momo-s", "order": 31},
-    {"id": "dish-033", "name": "Kurkure Veg. Momos (8 Pcs.)", "price": 120, "categoryId": "momo-s", "order": 32},
-    {"id": "dish-034", "name": "Kurkure Panner Momos (8 Pcs.)", "price": 150, "categoryId": "momo-s", "order": 33},
-    {"id": "dish-035", "name": "Kulhad Veg. Momos", "price": 100, "categoryId": "momo-s", "order": 34},
-    {"id": "dish-036", "name": "Kulhad Panner Momos", "price": 130, "categoryId": "momo-s", "order": 35},
-    {"id": "dish-037", "name": "Pizza Momos Veg.", "price": 220, "categoryId": "momo-s", "order": 36},
-    {"id": "dish-038", "name": "Panner Pizza Momos Veg.", "price": 250, "categoryId": "momo-s", "order": 37},
-    {"id": "dish-039", "name": "Extra Mayonnaise", "price": 30, "categoryId": "momo-s", "order": 38},
-    {"id": "dish-040", "name": "Plain Cheese Pizza - Small", "price": 80, "categoryId": "hand-made-pizza", "order": 39},
-    {"id": "dish-041", "name": "Plain Cheese Pizza - Regular (4 Slice)", "price": 130, "categoryId": "hand-made-pizza", "order": 40},
-    {"id": "dish-042", "name": "Plain Cheese Pizza - Medium (6 Slice)", "price": 170, "categoryId": "hand-made-pizza", "order": 41},
-    {"id": "dish-043", "name": "Plain Cheese Pizza - Large (8 Slice)", "price": 230, "categoryId": "hand-made-pizza", "order": 42},
-    {"id": "dish-044", "name": "Onion Pizza - Small", "price": 90, "categoryId": "hand-made-pizza", "order": 43},
-    {"id": "dish-045", "name": "Onion Pizza - Regular (4 Slice)", "price": 150, "categoryId": "hand-made-pizza", "order": 44},
-    {"id": "dish-046", "name": "Onion Pizza - Medium (6 Slice)", "price": 200, "categoryId": "hand-made-pizza", "order": 45},
-    {"id": "dish-047", "name": "Onion Pizza - Large (8 Slice)", "price": 250, "categoryId": "hand-made-pizza", "order": 46},
-    {"id": "dish-048", "name": "Tomato Pizza - Small", "price": 90, "categoryId": "hand-made-pizza", "order": 47},
-    {"id": "dish-049", "name": "Tomato Pizza - Regular (4 Slice)", "price": 150, "categoryId": "hand-made-pizza", "order": 48},
-    {"id": "dish-050", "name": "Tomato Pizza - Medium (6 Slice)", "price": 200, "categoryId": "hand-made-pizza", "order": 49},
-    {"id": "dish-051", "name": "Tomato Pizza - Large (8 Slice)", "price": 250, "categoryId": "hand-made-pizza", "order": 50},
-    {"id": "dish-052", "name": "Capsicum Pizza - Small", "price": 90, "categoryId": "hand-made-pizza", "order": 51},
-    {"id": "dish-053", "name": "Capsicum Pizza - Regular (4 Slice)", "price": 150, "categoryId": "hand-made-pizza", "order": 52},
-    {"id": "dish-054", "name": "Capsicum Pizza - Medium (6 Slice)", "price": 200, "categoryId": "hand-made-pizza", "order": 53},
-    {"id": "dish-055", "name": "Capsicum Pizza - Large (8 Slice)", "price": 250, "categoryId": "hand-made-pizza", "order": 54},
-    {"id": "dish-056", "name": "Onion Capsicum Pizza - Small", "price": 110, "categoryId": "hand-made-pizza", "order": 55},
-    {"id": "dish-057", "name": "Onion Capsicum Pizza - Regular (4 Slice)", "price": 170, "categoryId": "hand-made-pizza", "order": 56},
-    {"id": "dish-058", "name": "Onion Capsicum Pizza - Medium (6 Slice)", "price": 220, "categoryId": "hand-made-pizza", "order": 57},
-    {"id": "dish-059", "name": "Onion Capsicum Pizza - Large (8 Slice)", "price": 260, "categoryId": "hand-made-pizza", "order": 58},
-    {"id": "dish-060", "name": "Mix Veg. Pizza - Small", "price": 130, "categoryId": "hand-made-pizza", "order": 59},
-    {"id": "dish-061", "name": "Mix Veg. Pizza - Regular (4 Slice)", "price": 190, "categoryId": "hand-made-pizza", "order": 60},
-    {"id": "dish-062", "name": "Mix Veg. Pizza - Medium (6 Slice)", "price": 230, "categoryId": "hand-made-pizza", "order": 61},
-    {"id": "dish-063", "name": "Mix Veg. Pizza - Large (8 Slice)", "price": 290, "categoryId": "hand-made-pizza", "order": 62},
-    {"id": "dish-064", "name": "Mix Veg. Pizza - Extra Large (12 Slice)", "price": 500, "categoryId": "hand-made-pizza", "order": 63},
-    {"id": "dish-065", "name": "Double Cheese Pizza - Small", "price": 150, "categoryId": "hand-made-pizza", "order": 64},
-    {"id": "dish-066", "name": "Double Cheese Pizza - Regular (4 Slice)", "price": 200, "categoryId": "hand-made-pizza", "order": 65},
-    {"id": "dish-067", "name": "Double Cheese Pizza - Medium (6 Slice)", "price": 240, "categoryId": "hand-made-pizza", "order": 66},
-    {"id": "dish-068", "name": "Double Cheese Pizza - Large (8 Slice)", "price": 300, "categoryId": "hand-made-pizza", "order": 67},
-    {"id": "dish-069", "name": "Mushroom Pizza - Small", "price": 150, "categoryId": "hand-made-pizza", "order": 68},
-    {"id": "dish-070", "name": "Mushroom Pizza - Regular (4 Slice)", "price": 200, "categoryId": "hand-made-pizza", "order": 69},
-    {"id": "dish-071", "name": "Mushroom Pizza - Medium (6 Slice)", "price": 250, "categoryId": "hand-made-pizza", "order": 70},
-    {"id": "dish-072", "name": "Mushroom Pizza - Large (8 Slice)", "price": 320, "categoryId": "hand-made-pizza", "order": 71},
-    {"id": "dish-073", "name": "Corn Pizza - Small", "price": 150, "categoryId": "hand-made-pizza", "order": 72},
-    {"id": "dish-074", "name": "Corn Pizza - Regular (4 Slice)", "price": 200, "categoryId": "hand-made-pizza", "order": 73},
-    {"id": "dish-075", "name": "Corn Pizza - Medium (6 Slice)", "price": 250, "categoryId": "hand-made-pizza", "order": 74},
-    {"id": "dish-076", "name": "Corn Pizza - Large (8 Slice)", "price": 330, "categoryId": "hand-made-pizza", "order": 75},
-    {"id": "dish-077", "name": "Corn Pizza - Extra Large (12 Slice)", "price": 600, "categoryId": "hand-made-pizza", "order": 76},
-    {"id": "dish-078", "name": "Panner Pizza - Small", "price": 150, "categoryId": "hand-made-pizza", "order": 77},
-    {"id": "dish-079", "name": "Panner Pizza - Regular (4 Slice)", "price": 210, "categoryId": "hand-made-pizza", "order": 78},
-    {"id": "dish-080", "name": "Panner Pizza - Medium (6 Slice)", "price": 260, "categoryId": "hand-made-pizza", "order": 79},
-    {"id": "dish-081", "name": "Panner Pizza - Large (8 Slice)", "price": 350, "categoryId": "hand-made-pizza", "order": 80},
-    {"id": "dish-082", "name": "Panner Pizza - Extra Large (12 Slice)", "price": 650, "categoryId": "hand-made-pizza", "order": 81},
-    {"id": "dish-083", "name": "Chilly Panner Pizza - Regular (4 Slice)", "price": 220, "categoryId": "hand-made-pizza", "order": 82},
-    {"id": "dish-084", "name": "Chilly Panner Pizza - Medium (6 Slice)", "price": 270, "categoryId": "hand-made-pizza", "order": 83},
-    {"id": "dish-085", "name": "Chilly Panner Pizza - Large (8 Slice)", "price": 360, "categoryId": "hand-made-pizza", "order": 84},
-    {"id": "dish-086", "name": "Red Paprika Pizza - Regular (4 Slice)", "price": 220, "categoryId": "hand-made-pizza", "order": 85},
-    {"id": "dish-087", "name": "Red Paprika Pizza - Medium (6 Slice)", "price": 270, "categoryId": "hand-made-pizza", "order": 86},
-    {"id": "dish-088", "name": "Red Paprika Pizza - Large (8 Slice)", "price": 360, "categoryId": "hand-made-pizza", "order": 87},
-    {"id": "dish-089", "name": "Panner Tikka Masala Pizza - Regular (4 Slice)", "price": 230, "categoryId": "hand-made-pizza", "order": 88},
-    {"id": "dish-090", "name": "Panner Tikka Masala Pizza - Medium (6 Slice)", "price": 300, "categoryId": "hand-made-pizza", "order": 89},
-    {"id": "dish-091", "name": "Panner Tikka Masala Pizza - Large (8 Slice)", "price": 370, "categoryId": "hand-made-pizza", "order": 90},
-    {"id": "dish-092", "name": "Panner Tikka Masala Pizza - Extra Large (12 Slice)", "price": 700, "categoryId": "hand-made-pizza", "order": 91},
-    {"id": "dish-093", "name": "Panner Makhni Pizza - Medium (6 Slice)", "price": 320, "categoryId": "hand-made-pizza", "order": 92},
-    {"id": "dish-094", "name": "Kulhad Pizza Special - Small", "price": 150, "categoryId": "hand-made-pizza", "order": 93},
-    {"id": "dish-095", "name": "Pramod Pizza Special - Regular (4 Slice)", "price": 300, "categoryId": "hand-made-pizza", "order": 94},
-    {"id": "dish-096", "name": "Pramod Pizza Special - Medium (6 Slice)", "price": 350, "categoryId": "hand-made-pizza", "order": 95},
-    {"id": "dish-097", "name": "Pramod Pizza Special - Large (8 Slice)", "price": 400, "categoryId": "hand-made-pizza", "order": 96},
-    {"id": "dish-098", "name": "Pramod Pizza Special - Extra Large (12 Slice)", "price": 800, "categoryId": "hand-made-pizza", "order": 97},
-    {"id": "dish-099", "name": "Extra Cheese - Small", "price": 30, "categoryId": "hand-made-pizza", "order": 98},
-    {"id": "dish-100", "name": "Extra Cheese - Regular (4 Slice)", "price": 40, "categoryId": "hand-made-pizza", "order": 99},
-    {"id": "dish-101", "name": "Extra Cheese - Medium (6 Slice)", "price": 60, "categoryId": "hand-made-pizza", "order": 100},
-    {"id": "dish-102", "name": "Extra Cheese - Large (8 Slice)", "price": 70, "categoryId": "hand-made-pizza", "order": 101},
-    {"id": "dish-103", "name": "Extra Cheese - Extra Large (12 Slice)", "price": 150, "categoryId": "hand-made-pizza", "order": 102}
-  ]
+ "categories": [
+  {
+   "id": "water-bottle",
+   "name": "Water bottle",
+   "order": 0
+  },
+  {
+   "id": "pasta",
+   "name": "Pasta",
+   "order": 1
+  },
+  {
+   "id": "shake",
+   "name": "Shake",
+   "order": 2
+  },
+  {
+   "id": "burgers",
+   "name": "Burgers",
+   "order": 3
+  },
+  {
+   "id": "grilled-wraps",
+   "name": "Grilled Wraps",
+   "order": 4
+  },
+  {
+   "id": "mocktail",
+   "name": "Mocktail",
+   "order": 5
+  },
+  {
+   "id": "sweet-corn-glass",
+   "name": "Sweet Corn Glass",
+   "order": 6
+  },
+  {
+   "id": "finger-garlic-bread",
+   "name": "Finger & Garlic Bread",
+   "order": 7
+  },
+  {
+   "id": "maggi",
+   "name": "Maggi",
+   "order": 8
+  },
+  {
+   "id": "sandwich",
+   "name": "Sandwich",
+   "order": 9
+  },
+  {
+   "id": "momo-s",
+   "name": "Momo's",
+   "order": 10
+  },
+  {
+   "id": "hand-made-pizza",
+   "name": "Hand Made Pizza",
+   "order": 11
+  },
+  {
+   "id": "noodles-and-pasta",
+   "name": "NOODLES AND PASTA",
+   "order": 12
+  }
+ ],
+ "dishes": [
+  {
+   "id": "C8rL2nTykUxd9l1rhkaw",
+   "name": "Aloo Tikki Burger",
+   "description": "",
+   "price": 50,
+   "categoryId": "burgers",
+   "order": 0,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440765/cdf9vn2zusbhip4v6zz1.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "EzarZm88Y33Kc67Suc5O",
+   "name": "Barisco(Mint)",
+   "description": "",
+   "price": 60,
+   "categoryId": "mocktail",
+   "order": 0,
+   "available": true,
+   "image": ""
+  },
+  {
+   "id": "dish-001",
+   "name": "Butter Sweet Corn",
+   "description": "",
+   "price": 50,
+   "categoryId": "sweet-corn-glass",
+   "order": 0,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849702/mlzuxwrak2kk46ts11jg.jpg"
+  },
+  {
+   "id": "tHgKR5h73ShShmNUX397",
+   "name": "Cold Coffe-Regular",
+   "description": "",
+   "price": 80,
+   "categoryId": "shake",
+   "order": 0,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440005/bcjmblsgoqkkug23ru7p.jpg"
+  },
+  {
+   "id": "BOabJStPJ75RU8cuI4FT",
+   "name": "Veg.Noodles",
+   "description": "",
+   "price": 50,
+   "categoryId": "noodles-and-pasta",
+   "order": 0,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797438199/vanrjyxc3ayy7byvdi53.jpg",
+   "sizes": [
+    {
+     "name": "Half",
+     "price": 50
+    },
+    {
+     "name": "Full",
+     "price": 90
+    }
+   ]
+  },
+  {
+   "id": "nrZAGPpO3NAgVmB2wnob",
+   "name": "White Sauce Pasta",
+   "description": "",
+   "price": 100,
+   "categoryId": "pasta",
+   "order": 0,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797438075/eqckrqdfw5i7wn6qn4s1.jpg"
+  },
+  {
+   "id": "JVWrLITXimfysU9xfjDr",
+   "name": "Barisco(Curacao)",
+   "description": "",
+   "price": 60,
+   "categoryId": "mocktail",
+   "order": 1,
+   "available": true,
+   "image": ""
+  },
+  {
+   "id": "dish-002",
+   "name": "Masala Sweet Corn",
+   "description": "",
+   "price": 60,
+   "categoryId": "sweet-corn-glass",
+   "order": 1,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849709/ukytjpol2cggf4jfhl8s.jpg"
+  },
+  {
+   "id": "oBIT3L4cc5KtYdJyRJnc",
+   "name": "Red Sauce Pasta",
+   "description": "",
+   "price": 120,
+   "categoryId": "pasta",
+   "order": 1,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797438146/n0ex1jq7gaiqqmc6bdwt.jpg"
+  },
+  {
+   "id": "F97aZSxlvBESCx6V77Qb",
+   "name": "Veg. Burger",
+   "description": "",
+   "price": 60,
+   "categoryId": "burgers",
+   "order": 1,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440794/rfjnqfrofqhi3i5isph9.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "ffqRqIm9L02fTa4mcVb6",
+   "name": "Cheese Burger",
+   "description": "",
+   "price": 70,
+   "categoryId": "burgers",
+   "order": 2,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440810/xdsiomuky1rvnbs47qzk.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "8uJk4FagDWM2yLtStX1b",
+   "name": "Panner Noodles",
+   "description": "",
+   "price": 70,
+   "categoryId": "noodles-and-pasta",
+   "order": 2,
+   "available": true,
+   "image": "",
+   "sizes": [
+    {
+     "name": "Half",
+     "price": 70
+    },
+    {
+     "name": "Full",
+     "price": 120
+    }
+   ]
+  },
+  {
+   "id": "dish-003",
+   "name": "Veg. Sweet Corn",
+   "description": "",
+   "price": 70,
+   "categoryId": "sweet-corn-glass",
+   "order": 2,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849716/sin3tbeywkaegrwvllee.jpg"
+  },
+  {
+   "id": "ZHMjy66uYTAsmx9uF6FQ",
+   "name": "Cheese Spicy Burger",
+   "description": "",
+   "price": 90,
+   "categoryId": "burgers",
+   "order": 3,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440867/poblg9joc6ozexuidzk0.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "FiolY0axSw3GaBcaGr5K",
+   "name": "Choco Lava Cake",
+   "description": "",
+   "price": 70,
+   "categoryId": "shake",
+   "order": 3,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797441008/e3aowvfhqdbazepvv3ak.jpg"
+  },
+  {
+   "id": "dish-004",
+   "name": "Masala Finger",
+   "description": "",
+   "price": 60,
+   "categoryId": "finger-garlic-bread",
+   "order": 3,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849544/gb1wkhmjtuvyme5ckqac.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 60
+    },
+    {
+     "name": "Large",
+     "price": 100
+    }
+   ],
+   "cheese": 20
+  },
+  {
+   "id": "cHXPQdhRQmwHfmbvL3ci",
+   "name": "Cheese corn burger",
+   "description": "",
+   "price": 100,
+   "categoryId": "burgers",
+   "order": 4,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440900/syidr8cw5mwoxw6vrqyx.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "pIkOiu05XFNYgHx5E1Fi",
+   "name": "Cold Coffe-Small",
+   "description": "",
+   "price": 50,
+   "categoryId": "shake",
+   "order": 4,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440028/bduwmsb72sedmjy5qckw.jpg"
+  },
+  {
+   "id": "HXDYZeZXuM1n2Fhoa2vd",
+   "name": "Veg. Pasta",
+   "description": "",
+   "price": 50,
+   "categoryId": "noodles-and-pasta",
+   "order": 4,
+   "available": true,
+   "image": "",
+   "sizes": [
+    {
+     "name": "Half",
+     "price": 50
+    },
+    {
+     "name": "Full",
+     "price": 90
+    }
+   ]
+  },
+  {
+   "id": "dish-006",
+   "name": "Cheese Finger",
+   "description": "",
+   "price": 130,
+   "categoryId": "finger-garlic-bread",
+   "order": 5,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849588/rkbi02dvvcjesiaktbxx.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "SjQjhwMFp9n8ks9wYGmV",
+   "name": "Cheese Special Burger",
+   "description": "",
+   "price": 120,
+   "categoryId": "burgers",
+   "order": 5,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440917/e101qvwzfhcsaqegqvuq.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "AxTiuhyILfpTzpid7BK3",
+   "name": "Chocolate Shake",
+   "description": "",
+   "price": 90,
+   "categoryId": "shake",
+   "order": 5,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440088/wvlrorc6dzopcqbghn5o.jpg"
+  },
+  {
+   "id": "UB0lL2XOoSX0RUoSwMcQ",
+   "name": "Banana Shake",
+   "description": "",
+   "price": 90,
+   "categoryId": "shake",
+   "order": 6,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440159/c02njmm3hetwjqirzzz0.jpg"
+  },
+  {
+   "id": "dish-007",
+   "name": "Cheese Special Loded",
+   "description": "",
+   "price": 150,
+   "categoryId": "finger-garlic-bread",
+   "order": 6,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849595/cdzdpcdq6thkinpv1td9.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "Py963Elcmz6neY1TR2JA",
+   "name": "Classic Veg. Wrap",
+   "description": "",
+   "price": 100,
+   "categoryId": "grilled-wraps",
+   "order": 6,
+   "available": true,
+   "image": "",
+   "cheese": 20
+  },
+  {
+   "id": "AwWsknHeRnn4WZNiIRMW",
+   "name": "Panner Cheese burger",
+   "description": "",
+   "price": 90,
+   "categoryId": "burgers",
+   "order": 6,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440933/vbyvstopbede2bqt59ci.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "FFZfwCUXHwD5d4c8SeGT",
+   "name": "Panner Pasta",
+   "description": "",
+   "price": 70,
+   "categoryId": "noodles-and-pasta",
+   "order": 6,
+   "available": true,
+   "image": "",
+   "sizes": [
+    {
+     "name": "Half",
+     "price": 70
+    },
+    {
+     "name": "Full",
+     "price": 120
+    }
+   ]
+  },
+  {
+   "id": "dish-008",
+   "name": "Cheese Gralic Bread",
+   "description": "",
+   "price": 130,
+   "categoryId": "finger-garlic-bread",
+   "order": 7,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849618/a6hsyob48qint6ansgle.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "t67jCagiatnnUDO1WCA1",
+   "name": "Mexican Salsa Wrap",
+   "description": "",
+   "price": 120,
+   "categoryId": "grilled-wraps",
+   "order": 7,
+   "available": true,
+   "image": "",
+   "cheese": 20
+  },
+  {
+   "id": "1mPKEVVXcRItZvHPYv7K",
+   "name": "Strawberry Shake",
+   "description": "",
+   "price": 90,
+   "categoryId": "shake",
+   "order": 7,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440289/q5a3eonfnvbm9uxjo21j.jpg"
+  },
+  {
+   "id": "dish-009",
+   "name": "Cheese Stuff Bread",
+   "description": "",
+   "price": 180,
+   "categoryId": "finger-garlic-bread",
+   "order": 8,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849645/cdpr4n6xqarhvn9eyaoj.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "sZq7Vwa09nZ1ONzstT7E",
+   "name": "Honey Chilli Potato",
+   "description": "",
+   "price": 100,
+   "categoryId": "noodles-and-pasta",
+   "order": 8,
+   "available": true,
+   "image": "",
+   "sizes": [
+    {
+     "name": "Half",
+     "price": 100
+    },
+    {
+     "name": "Full",
+     "price": 180
+    }
+   ]
+  },
+  {
+   "id": "0AQtPsnLwWfND8VNYzAX",
+   "name": "Italian Club Wrap",
+   "description": "",
+   "price": 130,
+   "categoryId": "grilled-wraps",
+   "order": 8,
+   "available": true,
+   "image": "",
+   "cheese": 20
+  },
+  {
+   "id": "FxyambOhSGz0goSyQNma",
+   "name": "Pineapple Shake",
+   "description": "",
+   "price": 90,
+   "categoryId": "shake",
+   "order": 8,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440339/urf2z310lszegmvxag8u.jpg"
+  },
+  {
+   "id": "vzLNf4nxt3bcJmjP7lj6",
+   "name": "Oreo Shake",
+   "description": "",
+   "price": 90,
+   "categoryId": "shake",
+   "order": 9,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440355/dptmou4nqyh12c9qr1lt.jpg"
+  },
+  {
+   "id": "X3VpX3DYQlDYcWBY1jxg",
+   "name": "Spicy Panner Wrap",
+   "description": "",
+   "price": 140,
+   "categoryId": "grilled-wraps",
+   "order": 9,
+   "available": true,
+   "image": "",
+   "cheese": 20
+  },
+  {
+   "id": "dish-010",
+   "name": "Veg. Maggi",
+   "description": "",
+   "price": 50,
+   "categoryId": "maggi",
+   "order": 9,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849736/txa8gd6l8aov8xyho2fm.jpg"
+  },
+  {
+   "id": "nl9L32CTN6ZalructBKo",
+   "name": "Cheese Panner Wrap",
+   "description": "",
+   "price": 140,
+   "categoryId": "grilled-wraps",
+   "order": 10,
+   "available": true,
+   "image": "",
+   "cheese": 20
+  },
+  {
+   "id": "DZgFUebOLE7L1cHTwa6j",
+   "name": "Mango Shake",
+   "description": "",
+   "price": 90,
+   "categoryId": "shake",
+   "order": 10,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440394/qoppqzwjmk8iwarylr2e.jpg"
+  },
+  {
+   "id": "dish-011",
+   "name": "Masala Maggi",
+   "description": "",
+   "price": 70,
+   "categoryId": "maggi",
+   "order": 10,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849755/irsqn2nngs5olgjwgyeg.jpg"
+  },
+  {
+   "id": "dish-012",
+   "name": "Cheese Maggi",
+   "description": "",
+   "price": 80,
+   "categoryId": "maggi",
+   "order": 11,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849774/zpw3oowb0yaaym3avccp.jpg"
+  },
+  {
+   "id": "Rd3XaQEf2FXO2OgoPYVW",
+   "name": "Dahi Lasi",
+   "description": "",
+   "price": 50,
+   "categoryId": "shake",
+   "order": 11,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440472/h4m86efgjudqvujvkc9w.jpg"
+  },
+  {
+   "id": "U4EPPTBqAxd5c1GzfiNI",
+   "name": "Extra Cheese with Wrap",
+   "description": "",
+   "price": 30,
+   "categoryId": "grilled-wraps",
+   "order": 11,
+   "available": true,
+   "image": "",
+   "cheese": 20
+  },
+  {
+   "id": "dish-013",
+   "name": "Corn Maggi",
+   "description": "",
+   "price": 90,
+   "categoryId": "maggi",
+   "order": 12,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849800/jgpr9ham7rccnkmkeau0.jpg"
+  },
+  {
+   "id": "dish-014",
+   "name": "Panner Maggi",
+   "description": "",
+   "price": 100,
+   "categoryId": "maggi",
+   "order": 13,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849818/zc20uoqc5f7xchdzkudo.jpg"
+  },
+  {
+   "id": "dish-015",
+   "name": "Veg. Grill Sandwich",
+   "description": "",
+   "price": 60,
+   "categoryId": "sandwich",
+   "order": 14,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849864/cojxuu7bruf8fhf6yn1c.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "dish-016",
+   "name": "Masala Grill Sandwich",
+   "description": "",
+   "price": 70,
+   "categoryId": "sandwich",
+   "order": 15,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849881/mxr7u4dcmb9e6tacjv9f.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "dish-017",
+   "name": "Masala Panner Grill Sandwich",
+   "description": "",
+   "price": 80,
+   "categoryId": "sandwich",
+   "order": 16,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849898/d0zzysfn6lnrqodivfwf.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "dish-018",
+   "name": "Cheese Grill Sandwich",
+   "description": "",
+   "price": 100,
+   "categoryId": "sandwich",
+   "order": 17,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849919/i4mwxvn9llntynu4r8qm.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "dish-019",
+   "name": "Corn Cheese Grill Sandwich",
+   "description": "",
+   "price": 110,
+   "categoryId": "sandwich",
+   "order": 18,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849934/pqrjxqid9djnuivl9vez.jpg",
+   "cheese": 20
+  },
+  {
+   "id": "dish-020",
+   "name": "Steam Veg. Momos (5 Pcs.)",
+   "description": "",
+   "price": 30,
+   "categoryId": "momo-s",
+   "order": 19,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849056/ej2ch2m8bwfhorcxgwlz.jpg"
+  },
+  {
+   "id": "dish-021",
+   "name": "Steam Veg. Momos (10 Pcs.)",
+   "description": "",
+   "price": 60,
+   "categoryId": "momo-s",
+   "order": 20,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849063/ksayblh3y2i4zopfsrfa.jpg"
+  },
+  {
+   "id": "dish-022",
+   "name": "Veg. Momos Fry (5 Pcs.)",
+   "description": "",
+   "price": 40,
+   "categoryId": "momo-s",
+   "order": 21,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849135/uyufhuzwusgqrnecehdb.jpg"
+  },
+  {
+   "id": "dish-023",
+   "name": "Veg. Momos Fry (10 Pcs.)",
+   "description": "",
+   "price": 70,
+   "categoryId": "momo-s",
+   "order": 22,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849142/mhtpvcn3whtvw5fhgjsy.jpg"
+  },
+  {
+   "id": "dish-024",
+   "name": "Paneer Fry Momos (5 Pcs.)",
+   "description": "",
+   "price": 50,
+   "categoryId": "momo-s",
+   "order": 23,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849168/as8ggmc7ealtcycr8qqu.jpg"
+  },
+  {
+   "id": "dish-025",
+   "name": "Paneer Fry Momos (10 Pcs.)",
+   "description": "",
+   "price": 90,
+   "categoryId": "momo-s",
+   "order": 24,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849176/db6nk94bkja3lvgtmucp.jpg"
+  },
+  {
+   "id": "dish-026",
+   "name": "Steam Paneer Momos (5 Pcs.)",
+   "description": "",
+   "price": 40,
+   "categoryId": "momo-s",
+   "order": 25,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849093/townsybe8ffcli6xudrd.jpg"
+  },
+  {
+   "id": "dish-027",
+   "name": "Steam Paneer Momos (10 Pcs.)",
+   "description": "",
+   "price": 70,
+   "categoryId": "momo-s",
+   "order": 26,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849104/ifo4uvla5kmh2katynk5.jpg"
+  },
+  {
+   "id": "dish-028",
+   "name": "Afghani Veg. Momos (4 Pcs.)",
+   "description": "",
+   "price": 70,
+   "categoryId": "momo-s",
+   "order": 27,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849247/igrxcy0sqxgygz4tcjdt.jpg"
+  },
+  {
+   "id": "dish-029",
+   "name": "Afghani Veg. Momos (8 Pcs.)",
+   "description": "",
+   "price": 120,
+   "categoryId": "momo-s",
+   "order": 28,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849255/lehyjhx85aopdmtr0hda.jpg"
+  },
+  {
+   "id": "dish-030",
+   "name": "Afghani Panner Momos (4 Pcs.)",
+   "description": "",
+   "price": 80,
+   "categoryId": "momo-s",
+   "order": 29,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849275/nagodybxzsqz5msvgvvp.jpg"
+  },
+  {
+   "id": "dish-031",
+   "name": "Afghani Panner Momos (8 Pcs.)",
+   "description": "",
+   "price": 150,
+   "categoryId": "momo-s",
+   "order": 30,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849283/gf9mh5fkcbga112szpxo.jpg"
+  },
+  {
+   "id": "dish-032",
+   "name": "Cheese Corn Momos (6 Pcs.)",
+   "description": "",
+   "price": 100,
+   "categoryId": "momo-s",
+   "order": 31,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849311/k03244nbs3a3au6llfph.jpg"
+  },
+  {
+   "id": "dish-033",
+   "name": "Kurkure Veg. Momos (8 Pcs.)",
+   "description": "BEST SELLER",
+   "price": 120,
+   "categoryId": "momo-s",
+   "order": 32,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849411/vbhhxzsimbblzvr4sabv.jpg"
+  },
+  {
+   "id": "dish-034",
+   "name": "Kurkure Panner Momos (8 Pcs.)",
+   "description": "",
+   "price": 150,
+   "categoryId": "momo-s",
+   "order": 33,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849418/dgiui4uyh2ry4ma7kpxx.jpg"
+  },
+  {
+   "id": "dish-035",
+   "name": "Kulhad Veg. Momos",
+   "description": "",
+   "price": 100,
+   "categoryId": "momo-s",
+   "order": 34,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849448/wlptzkghbjgimkaofd7e.jpg"
+  },
+  {
+   "id": "dish-036",
+   "name": "Kulhad Panner Momos",
+   "description": "",
+   "price": 130,
+   "categoryId": "momo-s",
+   "order": 35,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849455/mnupqq3jywjvosaxkzvk.jpg"
+  },
+  {
+   "id": "dish-037",
+   "name": "Pizza Momos Veg.",
+   "description": "",
+   "price": 220,
+   "categoryId": "momo-s",
+   "order": 36,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849483/ely24s9mfev8snsziy6v.jpg"
+  },
+  {
+   "id": "dish-038",
+   "name": "Panner Pizza Momos Veg.",
+   "description": "",
+   "price": 250,
+   "categoryId": "momo-s",
+   "order": 37,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849491/j0bl7tj7go1va2vugl6x.jpg"
+  },
+  {
+   "id": "dish-039",
+   "name": "Extra Mayonnaise",
+   "description": "",
+   "price": 30,
+   "categoryId": "momo-s",
+   "order": 38,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849523/drnukvbofgdhvouyxutd.jpg"
+  },
+  {
+   "id": "dish-040",
+   "name": "Plain Cheese Pizza",
+   "description": "",
+   "price": 80,
+   "categoryId": "hand-made-pizza",
+   "order": 39,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849957/zoaung44dwhmlkpulnfu.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 80,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 130,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 170,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 230,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "h668D3vN92RCYkTgSHei",
+   "name": "Veg. Spring Roll",
+   "description": "",
+   "price": 70,
+   "categoryId": "momo-s",
+   "order": 39,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797439790/j4iww2c4hjziuzkphknj.jpg"
+  },
+  {
+   "id": "wH8B9YmFzAjvefhxfb2G",
+   "name": "Veg. Panner Spring Roll",
+   "description": "",
+   "price": 90,
+   "categoryId": "momo-s",
+   "order": 40,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797439820/xb9d7q1nxasc4vmaisqy.jpg"
+  },
+  {
+   "id": "DnDgoIA3TKgMy8SAmTh5",
+   "name": "Veg. Chilli Momos(8 Pcs.)",
+   "description": "",
+   "price": 120,
+   "categoryId": "momo-s",
+   "order": 41,
+   "available": true,
+   "image": ""
+  },
+  {
+   "id": "ERLCnL9j9Q3pJ2FWkxXW",
+   "name": "Veg. Panner Chilli Momos(8 Pcs.)",
+   "description": "",
+   "price": 150,
+   "categoryId": "momo-s",
+   "order": 42,
+   "available": true,
+   "image": ""
+  },
+  {
+   "id": "dish-044",
+   "name": "Onion Pizza",
+   "description": "",
+   "price": 90,
+   "categoryId": "hand-made-pizza",
+   "order": 43,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796634673/mzazvpnqrseyr7la85jt.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 90,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 150,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 200,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 250,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "dish-048",
+   "name": "Tomato Pizza",
+   "description": "",
+   "price": 90,
+   "categoryId": "hand-made-pizza",
+   "order": 47,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796804606/trjw3mkx7ika6idhnxiq.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 90,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 150,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 200,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 250,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "dish-052",
+   "name": "Capsicum Pizza",
+   "description": "",
+   "price": 90,
+   "categoryId": "hand-made-pizza",
+   "order": 51,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796804672/ntczwma5xjfp5rr2hwif.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 90,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 150,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 200,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 250,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "dish-056",
+   "name": "Onion Capsicum Pizza",
+   "description": "",
+   "price": 110,
+   "categoryId": "hand-made-pizza",
+   "order": 55,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796804727/jfe5txkqppyyxn5xignp.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 110,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 170,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 220,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 260,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "dish-060",
+   "name": "Mix Veg. Pizza",
+   "description": "",
+   "price": 130,
+   "categoryId": "hand-made-pizza",
+   "order": 59,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796804778/ly2scsi2dna0c4u4foz4.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 130,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 190,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 230,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 290,
+     "cheese": 70
+    },
+    {
+     "name": "Extra Large (12 Slice)",
+     "price": 500,
+     "cheese": 150
+    }
+   ]
+  },
+  {
+   "id": "dish-065",
+   "name": "Double Cheese Pizza",
+   "description": "",
+   "price": 150,
+   "categoryId": "hand-made-pizza",
+   "order": 64,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796804866/sbksmz0osmr2eibpkwzz.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 150,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 200,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 240,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 300,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "dish-069",
+   "name": "Mushroom Pizza",
+   "description": "",
+   "price": 150,
+   "categoryId": "hand-made-pizza",
+   "order": 68,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796804996/lpanhv8zovreumfxk84f.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 150,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 200,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 250,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 320,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "dish-073",
+   "name": "Corn Pizza",
+   "description": "",
+   "price": 150,
+   "categoryId": "hand-made-pizza",
+   "order": 72,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796805063/cik9jqpoodtxsfwa2y7x.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 150,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 200,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 250,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 330,
+     "cheese": 70
+    },
+    {
+     "name": "Extra Large (12 Slice)",
+     "price": 600,
+     "cheese": 150
+    }
+   ]
+  },
+  {
+   "id": "dish-078",
+   "name": "Panner Pizza",
+   "description": "",
+   "price": 150,
+   "categoryId": "hand-made-pizza",
+   "order": 77,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796805225/wzwad5a4alme4dlgxyi0.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 150,
+     "cheese": 30
+    },
+    {
+     "name": "Regular (4 Slice)",
+     "price": 210,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 260,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 350,
+     "cheese": 70
+    },
+    {
+     "name": "Extra Large (12 Slice)",
+     "price": 650,
+     "cheese": 150
+    }
+   ]
+  },
+  {
+   "id": "dish-083",
+   "name": "Chilly Panner Pizza",
+   "description": "",
+   "price": 220,
+   "categoryId": "hand-made-pizza",
+   "order": 82,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796805279/s6w4iw0ubfcqntshoozm.jpg",
+   "sizes": [
+    {
+     "name": "Regular (4 Slice)",
+     "price": 220,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 270,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 360,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "dish-086",
+   "name": "Red Paprika Pizza",
+   "description": "",
+   "price": 220,
+   "categoryId": "hand-made-pizza",
+   "order": 85,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796805421/jt3028fttysmdc343zrp.jpg",
+   "sizes": [
+    {
+     "name": "Regular (4 Slice)",
+     "price": 220,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 270,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 360,
+     "cheese": 70
+    }
+   ]
+  },
+  {
+   "id": "dish-089",
+   "name": "Panner Tikka Masala Pizza",
+   "description": "",
+   "price": 230,
+   "categoryId": "hand-made-pizza",
+   "order": 88,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796805460/ti496hl7ct7ir5mlahao.jpg",
+   "sizes": [
+    {
+     "name": "Regular (4 Slice)",
+     "price": 230,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 300,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 370,
+     "cheese": 70
+    },
+    {
+     "name": "Extra Large (12 Slice)",
+     "price": 700,
+     "cheese": 150
+    }
+   ]
+  },
+  {
+   "id": "dish-093",
+   "name": "Panner Makhni Pizza",
+   "description": "",
+   "price": 320,
+   "categoryId": "hand-made-pizza",
+   "order": 92,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796805683/luspcvhgkg3ev20by961.jpg",
+   "sizes": [
+    {
+     "name": "Medium (6 Slice)",
+     "price": 320,
+     "cheese": 60
+    }
+   ]
+  },
+  {
+   "id": "dish-094",
+   "name": "Kulhad Pizza Special",
+   "description": "",
+   "price": 150,
+   "categoryId": "hand-made-pizza",
+   "order": 93,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796805753/wyrzh1dcuik21lk5wzmw.jpg",
+   "sizes": [
+    {
+     "name": "Small",
+     "price": 150,
+     "cheese": 30
+    }
+   ]
+  },
+  {
+   "id": "dish-095",
+   "name": "Pramod Pizza Special",
+   "description": "",
+   "price": 300,
+   "categoryId": "hand-made-pizza",
+   "order": 94,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796848996/kqfkbpmkgu4rh9twlprb.jpg",
+   "sizes": [
+    {
+     "name": "Regular (4 Slice)",
+     "price": 300,
+     "cheese": 40
+    },
+    {
+     "name": "Medium (6 Slice)",
+     "price": 350,
+     "cheese": 60
+    },
+    {
+     "name": "Large (8 Slice)",
+     "price": 400,
+     "cheese": 70
+    },
+    {
+     "name": "Extra Large (12 Slice)",
+     "price": 800,
+     "cheese": 150
+    }
+   ]
+  },
+  {
+   "id": "RFsekZEoehYbxZfWbIZY",
+   "name": "Water bottle",
+   "description": "",
+   "price": 20,
+   "categoryId": "water-bottle",
+   "order": 103,
+   "available": true,
+   "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796850220/v3dgeau7flhxlqthhprd.jpg"
+  }
+ ]
 }
