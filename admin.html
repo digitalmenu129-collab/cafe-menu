@@ -46,7 +46,7 @@ dialog{border:1px solid var(--line);border-radius:14px;width:min(94vw,540px);pad
 <body>
 <div id="login"><h1>Admin login</h1>
   <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
-  <label class="c"><input type="checkbox" id="np"> Number pad</label><button class="p" id="si">Sign in</button><p class="err" id="le" role="alert"></p></div>
+  <label class="c"><input type="checkbox" id="sp"> Show password</label><label class="c"><input type="checkbox" id="np"> Number pad</label><button class="p" id="si">Sign in</button><p class="err" id="le" role="alert"></p></div>
 
 <div id="app" hidden>
 <header><b id="hn">Admin</b><span id="role" class="pill"></span><label class="c" style="margin:0" title="Sound alerts"><input type="checkbox" id="snd" checked> 🔔</label><button id="out">Sign out</button></header>
@@ -121,12 +121,16 @@ const SND={order:()=>[0,.3,.6].forEach(t=>tone(880,t,.2,'square',.2)),         /
   water:()=>[0,.18,.36,.54].forEach((t,i)=>tone(1100+i*150,t,.12,'sine',.3))};  // quick drips
 const play=k=>{if($('snd').checked)try{SND[k]()}catch(e){}};
 
-// ---------- login: password only. Owner password first, then staff password ----------
-async function login(){const pw=$('pw').value,e=$('le');e.textContent='';
-  const net=x=>x.code==='auth/network-request-failed';
-  try{await signInWithEmailAndPassword(auth,OWN,pw);return}catch(x){if(net(x))return e.textContent='No internet. Try again.'}
-  if(STF)try{await signInWithEmailAndPassword(auth,STF,pw);return}catch(x){if(net(x))return e.textContent='No internet. Try again.'}
-  e.textContent='Wrong password.'}
+// ---------- login: password only ----------
+async function login(){const p=$('pw'),b=$('si'),e=$('le'),pw=p.value;if(b.disabled)return;
+  if(!pw){e.textContent='Enter your password.';return p.focus()}
+  e.textContent='';b.disabled=true;b.textContent='Signing in…';
+  try{await signInWithEmailAndPassword(auth,OWN,pw);p.value=''}
+  catch(x){e.textContent=x.code==='auth/network-request-failed'?'No internet. Try again.':x.code==='auth/too-many-requests'?'Too many tries. Wait a few minutes and try again.':['auth/invalid-credential','auth/wrong-password'].includes(x.code)?'Wrong password.':'Could not sign in. Try again.';p.select()}
+  b.disabled=false;b.textContent='Sign in'}
+$('sp').onchange=x=>{$('pw').type=x.target.checked?'text':'password'};
+$('pw').focus();
+if(!STF||STF===OWN)$('cs').parentElement.hidden=true;
 $('np').onchange=e=>{$('pw').inputMode=e.target.checked?'numeric':'text'};$('si').onclick=login;$('pw').onkeydown=e=>{if(e.key==='Enter')login()};$('out').onclick=()=>signOut(auth);
 onAuthStateChanged(auth,u=>{$('login').hidden=!!u;$('app').hidden=!u;if(u){owner=u.email.toLowerCase()===OWN;document.body.dataset.role=owner?'owner':'staff';$('role').textContent=owner?'Owner':'Staff';$('od').value=ymd(new Date());dayOrders=null;$('le').textContent='';bump();start()}else{stop();clearTimeout(idle)}});
 
@@ -212,7 +216,7 @@ function billText(o){
     ...o.items.map(i=>i.id==='free'?`🎁 ${i.name}`:`${i.qty} x ${i.name}${i.size?' ('+i.size+')':''}${i.cheese?' + Extra cheese':''}   ${money(i.price*i.qty)}`),'--------------------',`Subtotal: ${money(o.subtotal)}`];
   if(o.discount)L.push(`Discount${o.offerTitle?' ('+o.offerTitle+')':''}: -${money(o.discount)}`);else if(o.offerTitle)L.push(`Offer: ${o.offerTitle}`);
   if(o.charge)L.push(`${S.chargeLabel}: ${money(o.charge)}`);
-  L.push(`*TOTAL: ${money(o.total)}*`,o.paid?'Payment: PAID ✅':'Payment: pending');if(S.logoUrl)L.push('',fixImg(S.logoUrl));L.push('','Visit again! 🙏');return L.join('\n')}
+  L.push(`*TOTAL: ${money(o.total)}*`,o.paid?'Payment: PAID ✅':'Payment: pending');L.push('','Visit again! 🙏');return L.join('\n')}
 const billWa=o=>window.open(`https://wa.me/${cc()}${o.mobile}?text=${encodeURIComponent(billText(o))}`,'_blank');
 const loadImg=u=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;setTimeout(rej,6000);i.src=u});
 async function billBlob(o){
