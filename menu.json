@@ -76,7 +76,7 @@
    "order": 0,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440765/cdf9vn2zusbhip4v6zz1.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "EzarZm88Y33Kc67Suc5O",
@@ -177,7 +177,7 @@
    "order": 1,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440794/rfjnqfrofqhi3i5isph9.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "ffqRqIm9L02fTa4mcVb6",
@@ -188,7 +188,7 @@
    "order": 2,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440810/xdsiomuky1rvnbs47qzk.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "8uJk4FagDWM2yLtStX1b",
@@ -229,7 +229,7 @@
    "order": 3,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440867/poblg9joc6ozexuidzk0.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "FiolY0axSw3GaBcaGr5K",
@@ -260,7 +260,7 @@
      "price": 100
     }
    ],
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "cHXPQdhRQmwHfmbvL3ci",
@@ -271,7 +271,7 @@
    "order": 4,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440900/syidr8cw5mwoxw6vrqyx.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "pIkOiu05XFNYgHx5E1Fi",
@@ -312,7 +312,7 @@
    "order": 5,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849588/rkbi02dvvcjesiaktbxx.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "SjQjhwMFp9n8ks9wYGmV",
@@ -323,7 +323,7 @@
    "order": 5,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440917/e101qvwzfhcsaqegqvuq.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "AxTiuhyILfpTzpid7BK3",
@@ -354,7 +354,7 @@
    "order": 6,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849595/cdzdpcdq6thkinpv1td9.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "Py963Elcmz6neY1TR2JA",
@@ -365,7 +365,7 @@
    "order": 6,
    "available": true,
    "image": "",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "AwWsknHeRnn4WZNiIRMW",
@@ -376,7 +376,7 @@
    "order": 6,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1797440933/vbyvstopbede2bqt59ci.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "FFZfwCUXHwD5d4c8SeGT",
@@ -407,7 +407,7 @@
    "order": 7,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849618/a6hsyob48qint6ansgle.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "t67jCagiatnnUDO1WCA1",
@@ -418,7 +418,7 @@
    "order": 7,
    "available": true,
    "image": "",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "1mPKEVVXcRItZvHPYv7K",
@@ -439,7 +439,7 @@
    "order": 8,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849645/cdpr4n6xqarhvn9eyaoj.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "sZq7Vwa09nZ1ONzstT7E",
@@ -470,7 +470,7 @@
    "order": 8,
    "available": true,
    "image": "",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "FxyambOhSGz0goSyQNma",
@@ -501,7 +501,7 @@
    "order": 9,
    "available": true,
    "image": "",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "dish-010",
@@ -522,7 +522,7 @@
    "order": 10,
    "available": true,
    "image": "",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "DZgFUebOLE7L1cHTwa6j",
@@ -573,7 +573,7 @@
    "order": 11,
    "available": true,
    "image": "",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "dish-013",
@@ -604,7 +604,7 @@
    "order": 14,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849864/cojxuu7bruf8fhf6yn1c.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "dish-016",
@@ -615,7 +615,7 @@
    "order": 15,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849881/mxr7u4dcmb9e6tacjv9f.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "dish-017",
@@ -626,7 +626,7 @@
    "order": 16,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849898/d0zzysfn6lnrqodivfwf.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "dish-018",
@@ -637,7 +637,7 @@
    "order": 17,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849919/i4mwxvn9llntynu4r8qm.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "dish-019",
@@ -648,7 +648,7 @@
    "order": 18,
    "available": true,
    "image": "https://res.cloudinary.com/bnvmupwl/image/upload/v1796849934/pqrjxqid9djnuivl9vez.jpg",
-   "cheese": 20
+   "cheese": 30
   },
   {
    "id": "dish-020",
