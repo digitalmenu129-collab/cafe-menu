@@ -46,7 +46,7 @@ dialog{border:1px solid var(--line);border-radius:14px;width:min(94vw,540px);pad
 <body>
 <div id="login"><h1>Admin login</h1>
   <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
-  <label class="c"><input type="checkbox" id="sp"> Show password</label><label class="c"><input type="checkbox" id="np"> Number pad</label><button class="p" id="si">Sign in</button><p class="err" id="le" role="alert"></p><small>Version 3</small></div>
+  <label class="c"><input type="checkbox" id="sp"> Show password</label><label class="c"><input type="checkbox" id="np"> Number pad</label><button class="p" id="si">Sign in</button><p class="err" id="le" role="alert"></p><small>Version 4</small></div>
 
 <div id="app" hidden>
 <header><b id="hn">Admin</b><span id="role" class="pill"></span><label class="c" style="margin:0" title="Sound alerts"><input type="checkbox" id="snd" checked> 🔔</label><button id="out">Sign out</button></header>
@@ -61,7 +61,7 @@ dialog{border:1px solid var(--line);border-radius:14px;width:min(94vw,540px);pad
   <section id="t-cust" hidden class="own"><div class="tb"><input id="cq" type="search" placeholder="Search name or mobile…"><button class="p" id="cr">Refresh</button></div><p class="mute">Last 12 months of orders.</p><div id="cu"></div></section>
   <section id="t-summary" hidden class="own">
     <div class="tb"><input type="date" id="sd"><select id="sp"><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select><select id="sn"><option value="7">Chart: 7 days</option><option value="14" selected>Chart: 14 days</option><option value="30">Chart: 30 days</option></select><button class="p" id="sr">Refresh</button></div>
-    <div class="tb"><button id="sx">Export CSV</button><button id="sp6">Make top 6 sellers "Popular"</button></div>
+    <div class="tb"><button id="sx">Export CSV</button><button id="sdel">🗑 Delete these orders</button><button id="sp6">Make top 6 sellers "Popular"</button></div>
     <div id="sm"></div>
   </section>
   <section id="t-dishes" hidden class="own">
@@ -182,7 +182,7 @@ const orderCard=o=>`<div class="box s-${o.status}" data-id="${o.id}"><b>${esc(o.
   ${o.discount?`<div>Offer ${esc(o.offerTitle)}: −${money(o.discount)}</div>`:''}${o.note?`<div class="mute">Note: ${esc(o.note)}</div>`:''}<b>Total ${money(o.total)}</b>
   <div class="sts">${ST.map(s=>`<button data-st="${s}" class="${o.status===s?'on':''}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
   ${['new','confirmed','preparing'].includes(o.status)?`<div class="sts">${[10,15,20,30].map(m=>`<button data-eta="${m}" class="${o.eta===m?'on':''}">⏱ ${m} min</button>`).join('')}</div>`:''}
-  <div class="sts"><button data-paid="1">${o.paid?'Mark unpaid':'Mark payment received'}</button><button data-print="1">🖨 Print slip</button></div>
+  <div class="sts"><button data-paid="1">${o.paid?'Mark unpaid':'Mark payment received'}</button><button data-print="1">🖨 Print slip</button><button class="own" data-delo="1">🗑 Delete order</button></div>
   <div class="sts"><button data-bill="t">📲 Send bill on WhatsApp</button><button data-bill="i">🖼 Bill image</button></div></div>`;
 function rOrders(){
   const q=$('oq').value.trim().toLowerCase(),now=new Date();
@@ -195,6 +195,7 @@ function rOrders(){
 $('ol').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('[data-id]').dataset.id,o=(dayOrders||[]).concat(orders).find(x=>x.id===id);
   try{const u=v=>updateDoc(doc(db,'orders',id),v);
     if(b.dataset.st)await u({status:b.dataset.st});else if(b.dataset.paid)await u({paid:!o.paid});else if(b.dataset.eta)await u({eta:+b.dataset.eta});
+    else if(b.dataset.delo){if(!owner||!confirm(`Delete order ${o.orderId}? This cannot be undone.`))return;await deleteDoc(doc(db,'orders',id))}
     else if(b.dataset.print)return slip(o);else if(b.dataset.bill)return b.dataset.bill==='t'?billWa(o):billShare(o);
     if(dayOrders)loadDay()}catch(x){fail()}};
 
@@ -259,7 +260,7 @@ async function rSummary(){
   let ps,pe,lab;
   if(per==='day'){ps=d0;pe=new Date(+d0+DAY);lab=sel}else if(per==='week'){pe=new Date(+d0+DAY);ps=new Date(+pe-7*DAY);lab='7 days up to '+sel}
   else{ps=new Date(d0.getFullYear(),d0.getMonth(),1);pe=new Date(d0.getFullYear(),d0.getMonth()+1,1);lab=ps.toLocaleString([],{month:'long',year:'numeric'})}
-  const c0=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(n-1));$('sm').innerHTML='<p class="mute">Loading…</p>';
+  const c0=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(n-1));$('sm').innerHTML='<p class="mute">Loading…</p>';sumP=[];
   let L;try{L=await fetchOrders(ps<c0?ps:c0)}catch(x){return $('sm').innerHTML='<p class="err">Could not load. Check your internet.</p>'}
   const T=o=>o.createdAt.toDate(),P=L.filter(o=>T(o)>=ps&&T(o)<pe);sumP=P;
   const items={},byDish={},hrs=Array(24).fill(0);let qty=0,sales=0,paid=0,rs=0,rc=0;
@@ -285,6 +286,15 @@ $('sp6').onclick=async()=>{if(!topIds.length)return alert('Open a period with or
   const names=topIds.map(id=>dishes.find(d=>d.id===id)?.name).filter(Boolean);if(!confirm('Show these as the Popular row?\n\n'+names.join('\n')))return;
   try{await commit(dishes.filter(d=>d.popular||topIds.includes(d.id)).map(d=>b=>b.update(doc(db,'dishes',d.id),{popular:topIds.includes(d.id)?true:deleteField()})));alert('Popular row updated ✓')}catch(x){fail()}};
 
+const delOrders=L=>commit(L.map(o=>b=>b.delete(doc(db,'orders',o.id))));
+$('sdel').onclick=async()=>{const L=[...sumP];if(!L.length)return alert('No orders in this period.');
+  if(!confirm(`Delete all ${L.length} order(s) in the period shown? They will also leave Orders and Customers. This cannot be undone. Export CSV first to keep a copy.`))return;
+  try{await delOrders(L);alert('Deleted ✓')}catch(x){fail()}rSummary();if(dayOrders)loadDay()};
+$('cu').onclick=async e=>{const m=e.target.closest('[data-delc]')?.dataset.delc;if(!m)return;
+  try{const L=(await getDocs(query(collection(db,'orders'),where('mobile','==',m)))).docs.map(d=>({id:d.id}));
+    if(!confirm(`Delete customer ${m} and all ${L.length} of their order(s)? Sales totals will go down. This cannot be undone.`))return;
+    await delOrders(L);rCust();if(dayOrders)loadDay()}catch(x){fail()}};
+
 // ---------- customers (owner): who orders, how often ----------
 let custL=[];$('cr').onclick=rCust;$('cq').oninput=drawCust;
 async function rCust(){$('cu').innerHTML='<p class="mute">Loading…</p>';let L;try{L=await fetchOrders(new Date(Date.now()-365*864e5))}catch(x){return $('cu').innerHTML='<p class="err">Could not load.</p>'}
@@ -292,7 +302,7 @@ async function rCust(){$('cu').innerHTML='<p class="mute">Loading…</p>';let L;
   custL=Object.values(m).sort((a,b)=>b.sum-a.sum);drawCust()}
 function drawCust(){const q=$('cq').value.toLowerCase();
   $('cu').innerHTML=`<div class="kpi" style="margin-bottom:10px"><div><b>${custL.length}</b>Customers</div><div><b>${custL.filter(c=>c.n>1).length}</b>Repeat</div></div>`+
-  custL.filter(c=>!q||(c.name+c.mobile).toLowerCase().includes(q)).map(c=>`<div class="dr"><div class="t"><b>${esc(c.name)}</b><small>${esc(c.mobile)} · ${c.n} order${c.n>1?'s':''} · ${money(c.sum)} · last ${new Date(c.last).toLocaleDateString()}</small></div><a href="tel:${esc(c.mobile)}"><button aria-label="Call">📞</button></a><a href="https://wa.me/${cc()}${esc(c.mobile)}" target="_blank" rel="noopener"><button aria-label="WhatsApp">💬</button></a></div>`).join('')}
+  custL.filter(c=>!q||(c.name+c.mobile).toLowerCase().includes(q)).map(c=>`<div class="dr"><div class="t"><b>${esc(c.name)}</b><small>${esc(c.mobile)} · ${c.n} order${c.n>1?'s':''} · ${money(c.sum)} · last ${new Date(c.last).toLocaleDateString()}</small></div><button data-delc="${esc(c.mobile)}" aria-label="Delete customer">🗑</button><a href="tel:${esc(c.mobile)}"><button aria-label="Call">📞</button></a><a href="https://wa.me/${cc()}${esc(c.mobile)}" target="_blank" rel="noopener"><button aria-label="WhatsApp">💬</button></a></div>`).join('')}
 
 // ---------- image upload (Cloudinary, optional) ----------
 async function upload(file){if(String(CL.cloudName).startsWith('PASTE'))throw new Error('Cloudinary is not set up in config.js. You can paste a Google Drive image link instead.');
