@@ -71,10 +71,11 @@ input[type=text],input[type=tel],textarea,select{width:100%;min-height:46px;padd
 </head>
 <body>
 <header><img id="logo" alt="" hidden><div><h1 id="cname">Menu</h1><p id="omsg"></p></div></header>
+<div id="cl" class="note" hidden style="margin:6px 12px;padding:10px;border-radius:10px;background:#432622;color:#ffb4a8"></div>
 
 <div id="v-menu">
   <div class="bar"><input id="q" type="search" placeholder="Search dishes…" aria-label="Search dishes"><div id="tabs"></div></div>
-  <main id="list"><p class="empty">Loading menu…</p></main>
+  <div id="re"></div><main id="list"><p class="empty">Loading menu…</p></main>
 </div>
 <div id="v-offers" hidden><section><h2>🏷️ Offers for you</h2><div id="olist"></div></section></div>
 <div id="v-orders" hidden><section><h2>🧾 My orders</h2><div id="mlist"></div></section></div>
@@ -93,14 +94,17 @@ input[type=text],input[type=tel],textarea,select{width:100%;min-height:46px;padd
 <script type="module">
 import * as CFG from './config.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,addDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,addDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const FC=CFG.firebaseConfig,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={cafeName:'Cafe',logoUrl:'',upiId:'',upiMcc:'5812',whatsapp:'',openingMsg:'',currency:'₹',acceptingOrders:true,chargePct:0,chargeLabel:'GST',...CFG.defaultSettings};
-let dishes=[],cats=[],offers=[],byId={},cart={},cust={},claimed=null,mine=[],lastSt={},ord={},term='',oid=null,waUrl='',view='menu',it=null;
+let dishes=[],cats=[],offers=[],byId={},cart={},cust={},claimed=null,mine=[],lastSt={},favs=[],ord={},term='',oid=null,waUrl='',view='menu',it=null;
 const money=n=>S.currency+(+(+n).toFixed(2));
 const today=()=>new Date().toLocaleDateString('en-CA');
+const hm=v=>{const[h,m]=String(v).split(':').map(Number);return h*60+(m||0)};
+const isOpen=()=>{if(!S.openFrom||!S.openTo)return true;const n=new Date(),t=n.getHours()*60+n.getMinutes(),a=hm(S.openFrom),b=hm(S.openTo);return a<=b?t>=a&&t<b:t>=a||t<b};
+const canOrder=()=>S.acceptingOrders&&isOpen();               // admin switch + opening hours
 let tt;const toast=(m,ms=3500)=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)};
 
 // Images: Cloudinary links are resized; Google Drive share links are converted automatically
@@ -110,8 +114,8 @@ const imgTag=(u,w)=>u?`<img class="im" loading="lazy" decoding="async" alt="" sr
 
 // ---- saved on this phone (cart, details, order history) ----
 const KEY='cafe_v2';
-try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');cart=s.cart||{};cust=s.cust||{};claimed=s.claimed||null;mine=s.mine||[];lastSt=s.lastSt||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cart,cust,claimed,mine:mine.slice(0,20),lastSt}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');cart=s.cart||{};cust=s.cust||{};claimed=s.claimed||null;mine=s.mine||[];lastSt=s.lastSt||{};favs=s.favs||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cart,cust,claimed,mine:mine.slice(0,20),lastSt,favs}))}catch(e){}};
 
 // ---- Firebase ----
 let db;
@@ -131,8 +135,11 @@ addEventListener('offline',()=>toast('You are offline. Reconnect to place an ord
 function head(){
   $('cname').textContent=S.cafeName;document.title=S.cafeName+' – Menu';$('omsg').textContent=S.openingMsg||'';
   const l=$('logo');l.hidden=!S.logoUrl;if(S.logoUrl)l.src=img(S.logoUrl,100);
-  render();bar();
+  banner();render();bar();
 }
+let wasOpen=true;
+function banner(){const c=$('cl'),ok=canOrder();c.hidden=ok;c.textContent=!S.acceptingOrders?'Sorry, we are not taking online orders right now.':`We are closed now. Orders open at ${S.openFrom}.`}
+setInterval(()=>{const o=canOrder();banner();if(o!==wasOpen){wasOpen=o;render();bar()}},60000);
 
 // ---- prices ----
 const szOf=(d,n)=>d.sizes?.find(s=>s.name===n);
@@ -147,13 +154,16 @@ const dishQty=id=>Object.values(cart).reduce((s,v)=>s+(v.id===id?v.q:0),0);
 function bar(){const c=calc(),b=$('cartbar');b.hidden=!c.n||view==='help';b.innerHTML=`<span>🛒 ${c.n} item${c.n>1?'s':''} · ${money(c.total)}</span><span>View cart ›</span>`}
 
 // ---- menu grid (2 per row) ----
-const card=d=>{const n=dishQty(d.id);return`<div class="c${d.available===false?' off':''}" data-id="${d.id}" role="button" tabindex="0" aria-label="${esc(d.name)}">${imgTag(d.image,360)}${n?`<b class="bd">${n}</b>`:''}<div class="cb"><h3>${esc(d.name)}</h3><div class="pr"><span>${d.sizes?.length?'From ':''}${money(minP(d))}</span>${d.available===false?'<em>Sold out</em>':S.acceptingOrders?'<button class="pl" data-q="1" aria-label="Add">+</button>':''}</div></div></div>`};
+const card=d=>{const n=dishQty(d.id);return`<div class="c${d.available===false?' off':''}" data-id="${d.id}" role="button" tabindex="0" aria-label="${esc(d.name)}">${imgTag(d.image,360)}${n?`<b class="bd">${n}</b>`:''}<div class="cb"><h3>${esc(d.name)}</h3><div class="pr"><span>${d.sizes?.length?'From ':''}${money(minP(d))}</span>${d.available===false?'<em>Sold out</em>':canOrder()?'<button class="pl" data-q="1" aria-label="Add">+</button>':''}</div></div></div>`};
 const catOf=d=>cats.find(c=>c.id===d.categoryId)||cats.find(c=>c.name===d.category);
 function render(){
+  rRe();
   if(!dishes.length){if(db)$('list').innerHTML='<p class="empty">Menu is being updated. Please check back soon.</p>';$('tabs').innerHTML='';return}
   const t=term.toLowerCase();let h='',tabs='',i=0;
   const groups=cats.map(c=>[c.name,dishes.filter(d=>catOf(d)===c)]);
   const rest=dishes.filter(d=>!catOf(d));if(rest.length)groups.push(['More',rest]);
+  if(!t){const fv=dishes.filter(d=>favs.includes(d.id)&&d.available!==false),pp=dishes.filter(d=>d.popular&&d.available!==false);
+    if(pp.length)groups.unshift(['🔥 Popular',pp]);if(fv.length)groups.unshift(['❤️ Your favorites',fv])}
   groups.forEach(([n,all])=>{
     const L=all.filter(d=>!t||(d.name+' '+(d.description||'')).toLowerCase().includes(t));if(!L.length)return;
     h+=`<section id="c${i}"><h2>${esc(n)}</h2><div class="grid">${L.map(card).join('')}</div></section>`;tabs+=`<button data-i="${i}">${esc(n)}</button>`;i++});
@@ -164,7 +174,7 @@ function spy(){const s=[...document.querySelectorAll('#list section')];let a=0;s
   [...$('tabs').children].forEach((b,i)=>{b.classList.toggle('on',i===a);if(i===a&&view==='menu')$('tabs').scrollTo({left:b.offsetLeft-60})})}
 let raf;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});
 $('tabs').onclick=e=>{const i=e.target.dataset.i;if(i!=null)$('c'+i).scrollIntoView()};
-const setBadge=id=>{const c=document.querySelector(`.c[data-id="${id}"]`);if(!c)return;c.querySelector('.bd')?.remove();const n=dishQty(id);if(n)c.insertAdjacentHTML('afterbegin',`<b class="bd">${n}</b>`)};
+const setBadge=id=>document.querySelectorAll(`.c[data-id="${id}"]`).forEach(c=>{c.querySelector('.bd')?.remove();const n=dishQty(id);if(n)c.insertAdjacentHTML('afterbegin',`<b class="bd">${n}</b>`)});
 function addLine(d,sn,ch,q){const k=`${d.id}|${sn||''}|${ch?1:0}`;cart[k]={id:d.id,sn:sn||'',ch:!!ch,q:Math.min(((cart[k]||{}).q||0)+q,50)};save();bar();setBadge(d.id)}
 $('list').onclick=e=>{const c=e.target.closest('.c');if(!c)return;const d=byId[c.dataset.id];
   if(d.available===false)return toast('Sorry, this item is sold out.');
@@ -183,30 +193,34 @@ const totals=()=>{const c=calc();return`<div class="tot"><span>Subtotal</span><s
 function openItem(d){it={d,sn:d.sizes?.length?d.sizes[0].name:'',ch:false,q:1};drawItem();open()}
 function drawItem(){
   const{d,sn,ch,q}=it,sz=sn?szOf(d,sn):null,cp=cheeseP(d,sz),u=unitP(d,sz,ch&&cp>0);
-  B(`<div class="hero">${imgTag(d.image,700)}</div><h2>${esc(d.name)}</h2>${d.description?`<p class="mute">${esc(d.description)}</p>`:''}
+  B(`<div class="hero">${imgTag(d.image,700)}</div><h2>${esc(d.name)} <button class="x" id="fv" aria-label="Favorite" style="font-size:1.3rem;width:40px;height:40px">${favs.includes(d.id)?'❤️':'🤍'}</button></h2>${d.description?`<p class="mute">${esc(d.description)}</p>`:''}
   ${d.sizes?.length?`<h4>Choose size</h4><div class="chips">${d.sizes.map(s=>`<button data-sn="${esc(s.name)}" class="${s.name===sn?'on':''}">${esc(s.name)}<small>${money(s.price)}</small></button>`).join('')}</div>`:''}
   ${cp?`<label class="tg"><span>🧀 Add extra cheese <b>+${money(cp)}</b></span><input type="checkbox" id="chk" ${ch?'checked':''}></label>`:''}
-  ${S.acceptingOrders&&d.available!==false?`<div class="arow"><div class="step"><button id="m" aria-label="Less">−</button><span>${q}</span><button id="p" aria-label="More">+</button></div><button class="main" id="addb">Add to cart · ${money(u*q)}</button></div>`:'<p class="note">Not taking orders right now.</p>'}`);
+  ${canOrder()&&d.available!==false?`<div class="arow"><div class="step"><button id="m" aria-label="Less">−</button><span>${q}</span><button id="p" aria-label="More">+</button></div><button class="main" id="addb">Add to cart · ${money(u*q)}</button></div>`:'<p class="note">Not taking orders right now.</p>'}`);
   $('body').querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{it.sn=b.dataset.sn;if(!cheeseP(d,szOf(d,it.sn)))it.ch=false;drawItem()});
   if($('chk'))$('chk').onchange=e=>{it.ch=e.target.checked;drawItem()};
+  $('fv').onclick=()=>{favs=favs.includes(d.id)?favs.filter(x=>x!==d.id):[...favs,d.id];save();drawItem();render()};
   if($('m')){$('m').onclick=()=>{it.q=Math.max(1,it.q-1);drawItem()};$('p').onclick=()=>{it.q=Math.min(20,it.q+1);drawItem()};
     $('addb').onclick=()=>{addLine(d,sn,ch&&cp>0,q);shut();toast('Added to cart')}}
 }
 
 // cart
+function upsell(){const u=dishes.filter(d=>d.available!==false&&!d.sizes?.length&&!cheeseP(d)&&/shake|drink|coffe|tea|juice|cold|beverage|water|soda|lassi/i.test((catOf(d)||{}).name||'')&&!Object.values(cart).some(v=>v.id===d.id)).slice(0,3);
+  return u.length?`<div class="box" style="margin-top:12px"><b>Add a drink?</b><div class="chips" style="margin-top:8px">${u.map(d=>`<button data-up="${d.id}">${esc(d.name)}<small>+${money(d.price)}</small></button>`).join('')}</div></div>`:''}
 function vCart(){
   const c=calc();
   if(!c.n)return B('<h2>Your cart</h2><p class="empty">Your cart is empty. Add something tasty! 😊</p>');
   const o=c.o,need=o&&c.sub<(+o.minTotal||0);
   B('<h2>Your cart</h2>'+c.L.map(x=>`<div class="row"><div>${esc(x.d.name)}<small>${[x.sz&&x.sz.name,x.ch&&'Extra cheese',money(x.u)+' each'].filter(Boolean).map(esc).join(' · ')}</small></div><div class="step" data-k="${esc(x.k)}"><button data-a="-" aria-label="Less">−</button><span>${x.q}</span><button data-a="+" aria-label="More">+</button></div><b>${money(x.u*x.q)}</b><button class="x" data-rm="${esc(x.k)}" aria-label="Remove">🗑</button></div>`).join('')
   +(o?`<p class="note">🏷️ ${esc(o.title)} ${need?`– add ${money(o.minTotal-c.sub)} more to use it`:'applied'} · <a href="#" id="roff" style="color:var(--ac)">remove</a></p>`:'')
-  +totals()+'<button class="main" id="go">Checkout</button>');
-  $('go').onclick=()=>S.acceptingOrders?vForm():toast('Sorry, we are not taking orders right now.');
+  +upsell()+totals()+'<button class="main" id="go">Checkout</button>');
+  $('go').onclick=()=>canOrder()?vForm():toast('Sorry, we are not taking orders right now.');
   if($('roff'))$('roff').onclick=e=>{e.preventDefault();claimed=null;save();vCart();bar()};
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-a]');if(a){const k=a.closest('[data-k]').dataset.k,v=cart[k];if(v){v.q+=a.dataset.a==='+'?1:-1;if(v.q<=0)delete cart[k];save();bar();setBadge(v.id);vCart()}}
-  const r=e.target.closest('[data-rm]');if(r){const v=cart[r.dataset.rm];delete cart[r.dataset.rm];save();bar();if(v)setBadge(v.id);vCart()}});
+  const r=e.target.closest('[data-rm]');if(r){const v=cart[r.dataset.rm];delete cart[r.dataset.rm];save();bar();if(v)setBadge(v.id);vCart()}
+  const up=e.target.closest('[data-up]');if(up){addLine(byId[up.dataset.up],'',false,1);vCart()}});
 
 // checkout: Dine-in (table) or Parcel (address)
 function vForm(){
@@ -264,15 +278,15 @@ async function place(method){
   document.querySelectorAll('#body button').forEach(b=>b.disabled=true);
   waUrl=`https://wa.me/${String(S.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent(summary(o))}`;
   window.open(waUrl,'_blank');                                  // WhatsApp opens...
-  let ok=true;try{await Promise.race([setDoc(doc(db,'orders',docId),o),new Promise((_,r)=>setTimeout(r,10000))])}catch(e){ok=false}  // ...while the order is saved
-  if(ok){mine.unshift(docId);lastSt[docId]='new';watch(docId)}
+  let ok='ok';try{await Promise.race([setDoc(doc(db,'orders',docId),o),new Promise((_,r)=>setTimeout(()=>r('t'),10000))])}catch(e){ok=e==='t'?'pending':'fail'}  // ...while the order is saved
+  if(ok!=='fail'){mine.unshift(docId);lastSt[docId]='new';watch(docId)}
   cart={};claimed=null;save();bar();render();vDone(o,ok);
 }
 function vDone(o,ok){
-  B(`<h2>${ok?'Order placed 🎉':'Almost done'}</h2><div class="oid">${o.orderId}</div>
-  <p class="note">${ok?'We will notify you here when your order is confirmed. Payment is verified at the counter.':'We could not save your order online. Please send the WhatsApp message and show it at the counter.'}</p>
+  const msg=ok==='ok'?'We will notify you here when your order is confirmed. Payment is verified at the counter.':ok==='pending'?'Your order is waiting to be sent. Please keep your internet on and this page open. It will be sent automatically.':'We could not save your order online. Please send the WhatsApp message and show it at the counter.';
+  B(`<h2>${ok==='ok'?'Order placed 🎉':ok==='pending'?'Order waiting to send ⏳':'Almost done'}</h2><div class="oid">${o.orderId}</div><p class="note">${msg}</p>
   <p class="note">Total: <b>${money(o.total)}</b> · ${o.payment==='upi'?'UPI (to be verified)':'Pay at counter'}</p>
-  ${ok&&'Notification' in window&&Notification.permission==='default'?'<button class="alt" id="nf">🔔 Allow notifications</button>':''}
+  ${ok!=='fail'&&'Notification' in window&&Notification.permission==='default'?'<button class="alt" id="nf">🔔 Allow notifications</button>':''}
   <a class="alt" href="${esc(waUrl)}" target="_blank" rel="noopener">Open WhatsApp again</a><button class="main" id="ok">Back to menu</button>`);
   if($('nf'))$('nf').onclick=()=>Notification.requestPermission().then(()=>$('nf').remove());
   $('ok').onclick=()=>{oid=null;shut()};
@@ -281,19 +295,24 @@ function vDone(o,ok){
 // ---- order status notifications (while this page is open) ----
 const MSG={confirmed:['✅ Order confirmed!','is confirmed. We are on it.'],preparing:['👨‍🍳 Being prepared','is being prepared.'],ready:['🎉 Order ready!','is ready.'],done:['🙏 Thank you!','is complete. Enjoy!']};
 let ac;const chime=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.18;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)})}catch(e){}};
-function notify(o){const m=MSG[o.status];if(!m)return;const b=`Order ${o.orderId} ${m[1]}`;toast(m[0]+' '+b,7000);chime();try{navigator.vibrate?.([200,100,200])}catch(e){}
+function notify(o){const m=MSG[o.status];if(!m)return;const b=`Order ${o.orderId} ${m[1]}`+(o.eta&&['confirmed','preparing'].includes(o.status)?` Ready in about ${o.eta} min.`:'');toast(m[0]+' '+b,7000);chime();try{navigator.vibrate?.([200,100,200])}catch(e){}
   try{if('Notification' in window&&Notification.permission==='granted')new Notification(S.cafeName+' – '+m[0],{body:b})}catch(e){}}
 function watch(id){onSnapshot(doc(db,'orders',id),s=>{if(!s.exists())return;const o=s.data(),prev=lastSt[id];ord[id]=o;
-  if(prev&&prev!==o.status)notify(o);lastSt[id]=o.status;save();if(view==='orders')rOrders()},()=>{})}
+  if(prev&&prev!==o.status)notify(o);lastSt[id]=o.status;save();if(view==='orders')rOrders();rRe()},()=>{})}
 const ST={new:'Received',confirmed:'Confirmed',preparing:'Preparing',ready:'Ready',done:'Completed'};
 function rOrders(){
   $('mlist').innerHTML=mine.length?mine.map(id=>{const o=ord[id];if(!o)return'';const t=o.createdAt?.toDate?.();
     return`<div class="box"><b>${esc(o.orderId)}</b> <span class="pill">${ST[o.status]||o.status}</span><div class="mute">${t?t.toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''} · ${o.type==='dine-in'?'Dine-in, table '+esc(o.table):'Parcel'}</div>
     <ul style="padding-left:18px;margin:8px 0">${o.items.map(i=>`<li>${i.qty} × ${esc(i.name)}${i.size?' ('+esc(i.size)+')':''}${i.cheese?' + cheese':''}</li>`).join('')}</ul><b>${money(o.total)}</b> <span class="mute">· ${o.paid?'Paid':'Payment pending'}</span>
+    ${o.eta&&['new','confirmed','preparing'].includes(o.status)?`<div>⏱ Ready in about ${o.eta} min</div>`:''}
+    ${o.status==='done'?(o.rating?`<div>${'★'.repeat(o.rating)}${'☆'.repeat(5-o.rating)} Thanks for rating!</div>`:`<div class="mute">Rate this order:</div><div>${[1,2,3,4,5].map(n=>`<button class="alt" style="width:auto;display:inline-flex;padding:0 12px;min-height:40px;margin:4px 4px 0 0" data-rate="${id}:${n}">${n}★</button>`).join('')}</div>`):''}
     <button class="alt" data-re="${id}">Order again</button></div>`}).join('')||'<p class="empty">Loading…</p>':'<p class="empty">No orders yet. Orders you place on this phone appear here.</p>'}
-$('mlist').onclick=e=>{const id=e.target.dataset.re;if(!id)return;let n=0;
-  ord[id].items.forEach(i=>{const d=byId[i.id];if(d&&d.available!==false&&(!i.size||szOf(d,i.size))){addLine(d,i.size,i.cheese,i.qty);n++}});
-  toast(n?'Added to your cart':'Those items are not available now.');if(n)show('menu')};
+function reorder(id){let n=0;ord[id].items.forEach(i=>{const d=byId[i.id];if(d&&d.available!==false&&(!i.size||szOf(d,i.size))){addLine(d,i.size,i.cheese,i.qty);n++}});toast(n?'Added to your cart':'Those items are not available now.');if(n)show('menu')}
+$('mlist').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.re)return reorder(b.dataset.re);
+  if(b.dataset.rate){const[id,n]=b.dataset.rate.split(':');try{await updateDoc(doc(db,'orders',id),{rating:+n});toast('Thanks for your rating! ⭐')}catch(x){toast('Could not send rating.')}}};
+function rRe(){const id=mine.find(i=>ord[i]&&ord[i].items.some(x=>x.id!=='free')),o=id&&ord[id];
+  $('re').innerHTML=o&&canOrder()&&!term?`<div style="padding:8px 12px 0"><button class="alt" data-re="${id}" style="margin:0">↻ Order again: ${esc(o.items.filter(x=>x.id!=='free').slice(0,2).map(x=>x.name).join(', '))}${o.items.length>2?'…':''}</button></div>`:''}
+$('re').onclick=e=>{const id=e.target.closest('[data-re]')?.dataset.re;if(id)reorder(id)};
 
 // ---- offers page (only shown when an offer is live) ----
 function navOffers(){const L=liveOffers();$('nOff').hidden=!L.length;$('nOffB').textContent=L.length;if(!L.length&&view==='offers')show('menu');if(view==='offers')rOffers()}
