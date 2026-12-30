@@ -67,6 +67,24 @@ input[type=text],input[type=tel],textarea,select{width:100%;min-height:46px;padd
 .pill{display:inline-block;padding:2px 10px;border-radius:10px;font-size:.78rem;background:var(--card2);color:var(--ac);font-weight:700}
 .big{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin-top:10px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:1.05rem}.big span{font-size:1.6rem}
 #toast{position:fixed;left:50%;bottom:132px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:14px;z-index:20;max-width:92%;text-align:center;font-weight:600;box-shadow:0 6px 20px #000a}
+/* ===== kiosk layout ===== */
+:root{--bg:#fff;--card:#fff;--card2:#f4f1ee;--ink:#1d1a18;--mute:#6b635c;--line:#0000001c;--ac:#b85400;--acink:#fff}
+#hb{margin:8px 12px 0;height:112px;border-radius:14px;background:#2a1606;color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+#hb b{padding:0 16px;font:900 1.6rem/1.05 system-ui}#hb .im{width:130px;height:112px;aspect-ratio:auto;background:#43270f}
+#v-menu{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start}
+#hb,#v-menu .bar,#re{grid-column:1/-1}
+#tabs{grid-column:1;flex-direction:column;position:sticky;top:56px;max-height:calc(100vh - 190px);overflow-y:auto;gap:0;padding:0;border-right:1px solid var(--line)}
+#list{grid-column:2}
+#tabs button{width:100%;min-height:82px;padding:8px 4px;border:0;border-left:4px solid transparent;border-radius:0;font-size:.72rem;line-height:1.2}
+#tabs .on{background:var(--card2);color:var(--ink);border-left-color:var(--ac)}
+#tabs .im{width:44px;height:44px;margin:0 auto 4px;border-radius:50%;font-size:1.4rem;pointer-events:none}
+.grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}section{padding:0 8px}.cb{padding:8px}
+#nav,#sheet{background:#fff}#sheet{max-width:none;max-height:100%;height:100%;border-radius:0}#close{background:var(--card2);color:var(--ink)}
+#cartbar{left:96px;background:var(--ac)}#cancel{position:fixed;left:12px;bottom:70px;z-index:6;height:54px;width:76px;border:1px solid var(--ac);border-radius:14px;background:#fff;color:var(--ac);font-weight:700}
+#sending{position:fixed;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font:800 1.5rem/1.3 system-ui}#sending span{font-size:4rem}
+#v-menu .bar{display:contents}#q{grid-column:1/-1;position:sticky;top:6px;z-index:5;width:calc(100% - 24px)!important;margin:8px 12px}
+#tabs{top:62px}section{scroll-margin-top:62px}
+#hb{order:-3}#q{order:-2}#re{order:-1}
 </style>
 </head>
 <body>
@@ -74,6 +92,7 @@ input[type=text],input[type=tel],textarea,select{width:100%;min-height:46px;padd
 <div id="cl" class="note" hidden style="margin:6px 12px;padding:10px;border-radius:10px;background:#432622;color:#ffb4a8"></div>
 
 <div id="v-menu">
+  <div id="hb"><b></b></div>
   <div class="bar"><input id="q" type="search" placeholder="Search dishes…" aria-label="Search dishes"><div id="tabs"></div></div>
   <div id="re"></div><main id="list"><p class="empty">Loading menu…</p></main>
 </div>
@@ -86,7 +105,8 @@ input[type=text],input[type=tel],textarea,select{width:100%;min-height:46px;padd
   <button class="big" data-call="water"><span>💧</span>Ask for water</button>
   <p class="note">Staff will come to your table.</p></section></div>
 
-<button id="cartbar" hidden></button>
+<button id="cancel" hidden>Cancel order</button><button id="cartbar" hidden></button>
+<div id="sending" role="status" hidden><span>👨‍🍳</span>Sending your order to the kitchen…</div>
 <nav id="nav"><button data-v="menu" class="on">🍽️<span>Menu</span></button><button data-v="offers" id="nOff" hidden>🏷️<span>Offers</span><i id="nOffB"></i></button><button data-v="orders">🧾<span>My orders</span></button><button data-v="help">🛎️<span>Help</span></button></nav>
 <div id="ov" hidden><div id="sheet" role="dialog" aria-modal="true"><button id="close" aria-label="Close">×</button><div id="body"></div></div></div>
 <div id="toast" hidden></div>
@@ -151,7 +171,7 @@ const liveOffers=()=>offers.filter(o=>o.active!==false&&(!o.until||o.until>=toda
 const discount=(o,sub)=>!o||sub<(+o.minTotal||0)?0:o.type==='percent'?sub*(+o.value||0)/100:o.type==='flat'?Math.min(+o.value||0,sub):0;
 function calc(){const L=lines(),sub=L.reduce((s,x)=>s+x.u*x.q,0),o=claimed&&liveOffers().find(o=>o.id===claimed.id),dis=+discount(o,sub).toFixed(2),ch=+((sub-dis)*S.chargePct/100).toFixed(2);return{L,sub:+sub.toFixed(2),dis,ch,total:+(sub-dis+ch).toFixed(2),n:L.reduce((s,x)=>s+x.q,0),o}}
 const dishQty=id=>Object.values(cart).reduce((s,v)=>s+(v.id===id?v.q:0),0);
-function bar(){const c=calc(),b=$('cartbar');b.hidden=!c.n||view==='help';b.innerHTML=`<span>🛒 ${c.n} item${c.n>1?'s':''} · ${money(c.total)}</span><span>View cart ›</span>`}
+function bar(){const c=calc(),b=$('cartbar');b.hidden=!c.n||view==='help';$('cancel').hidden=b.hidden;b.innerHTML=`<span>🛒 ${c.n} item${c.n>1?'s':''} · ${money(c.total)}</span><span>Go to cart</span>`}
 
 // ---- menu grid (2 per row) ----
 const card=d=>{const n=dishQty(d.id);return`<div class="c${d.available===false?' off':''}" data-id="${d.id}" role="button" tabindex="0" aria-label="${esc(d.name)}">${imgTag(d.image,360)}${n?`<b class="bd">${n}</b>`:''}<div class="cb"><h3>${esc(d.name)}</h3><div class="pr"><span>${d.sizes?.length?'From ':''}${money(minP(d))}</span>${d.available===false?'<em>Sold out</em>':canOrder()?'<button class="pl" data-q="1" aria-label="Add">+</button>':''}</div></div></div>`};
@@ -166,14 +186,15 @@ function render(){
     if(pp.length)groups.unshift(['🔥 Popular',pp]);if(fv.length)groups.unshift(['❤️ Your favorites',fv])}
   groups.forEach(([n,all])=>{
     const L=all.filter(d=>!t||(d.name+' '+(d.description||'')).toLowerCase().includes(t));if(!L.length)return;
-    h+=`<section id="c${i}"><h2>${esc(n)}</h2><div class="grid">${L.map(card).join('')}</div></section>`;tabs+=`<button data-i="${i}">${esc(n)}</button>`;i++});
+    h+=`<section id="c${i}"><h2>${esc(n)}</h2><div class="grid">${L.map(card).join('')}</div></section>`;tabs+=`<button data-i="${i}">${imgTag(L[0].image,120)}${esc(n)}</button>`;i++});
   $('list').innerHTML=h||'<p class="empty">No dishes found. Try another search.</p>';$('tabs').innerHTML=tabs;spy();
 }
 $('q').oninput=e=>{term=e.target.value;render()};
 function spy(){const s=[...document.querySelectorAll('#list section')];let a=0;s.forEach((e,i)=>{if(e.getBoundingClientRect().top<=140)a=i});
-  [...$('tabs').children].forEach((b,i)=>{b.classList.toggle('on',i===a);if(i===a&&view==='menu')$('tabs').scrollTo({left:b.offsetLeft-60})})}
+  [...$('tabs').children].forEach((b,i)=>{b.classList.toggle('on',i===a);if(i===a&&view==='menu'){$('tabs').scrollTo({top:b.offsetTop-$('tabs').offsetTop-80});const h=$('hb');if(h.dataset.a!==b.textContent){h.dataset.a=b.textContent;h.innerHTML=`<b>${esc(b.textContent)}</b>${b.querySelector('.im')?.outerHTML||''}`}}})}
 let raf;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});
-$('tabs').onclick=e=>{const i=e.target.dataset.i;if(i!=null)$('c'+i).scrollIntoView()};
+$('cancel').onclick=()=>{if(confirm('Remove everything from your cart?')){cart={};claimed=null;save();bar();render()}};
+$('tabs').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i!=null)$('c'+i).scrollIntoView()};
 const setBadge=id=>document.querySelectorAll(`.c[data-id="${id}"]`).forEach(c=>{c.querySelector('.bd')?.remove();const n=dishQty(id);if(n)c.insertAdjacentHTML('afterbegin',`<b class="bd">${n}</b>`)});
 function addLine(d,sn,ch,q){const k=`${d.id}|${sn||''}|${ch?1:0}`;cart[k]={id:d.id,sn:sn||'',ch:!!ch,q:Math.min(((cart[k]||{}).q||0)+q,50)};save();bar();setBadge(d.id)}
 $('list').onclick=e=>{const c=e.target.closest('.c');if(!c)return;const d=byId[c.dataset.id];
@@ -275,9 +296,9 @@ async function place(method){
   document.querySelectorAll('#body button').forEach(b=>b.disabled=true);
   waUrl=`https://wa.me/${String(S.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent(summary(o))}`;
   window.open(waUrl,'_blank');                                  // WhatsApp opens...
-  let ok='ok';try{await Promise.race([setDoc(doc(db,'orders',docId),o),new Promise((_,r)=>setTimeout(()=>r('t'),10000))])}catch(e){ok=e==='t'?'pending':'fail'}  // ...while the order is saved
+  $('sending').hidden=false;let ok='ok';try{await Promise.race([setDoc(doc(db,'orders',docId),o),new Promise((_,r)=>setTimeout(()=>r('t'),10000))])}catch(e){ok=e==='t'?'pending':'fail'}  // ...while the order is saved
   if(ok!=='fail'){mine.unshift(docId);lastSt[docId]='new';watch(docId)}
-  cart={};claimed=null;save();bar();render();vDone(o,ok);
+  $('sending').hidden=true;cart={};claimed=null;save();bar();render();vDone(o,ok);
 }
 function vDone(o,ok){
   const msg=ok==='ok'?'We will notify you here when your order is confirmed. Payment is verified at the counter.':ok==='pending'?'Your order is waiting to be sent. Please keep your internet on and this page open. It will be sent automatically.':'We could not save your order online. Please send the WhatsApp message and show it at the counter.';
