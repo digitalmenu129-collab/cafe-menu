@@ -26,7 +26,7 @@ export const cloudinary = {
 // People only type a password: the owner password opens everything, the staff
 // password opens Orders, Kitchen and calls only. Both emails must also be in firestore.rules.
 export const adminEmail = "digitalmenu129@gmail.com";       // owner
-export const staffEmail = "staff@yourcafe.com";             // <<< CHANGE to your staff email
+export const staffEmail = "gangwanihimanshu1@gmail.com";             
 
 // ---- 4. Starting values. After the first login, change these in admin > Settings
 // (the online values then replace these).
