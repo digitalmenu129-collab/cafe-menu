@@ -22,11 +22,11 @@ export const cloudinary = {
   uploadPreset: "cafe-menu"
 };
 
-// ---- 3. Login (the email you created in Firebase > Authentication > Users).
-// Admin and staff share this one account and password, with full access.
-// This email must also be in firestore.rules.
+// ---- 3. Logins (both must exist in Firebase > Authentication > Users, with DIFFERENT passwords).
+// People only type a password. Admin opens everything; staff sees Orders, Kitchen and calls.
+// Both emails must also be in firestore.rules. Mail for "+staff" arrives in the same Gmail inbox.
 export const adminEmail = "digitalmenu129@gmail.com";
-export const staffEmail = "digitalmenu129@gmail.com";      // same account as admin
+export const staffEmail = "digitalmenu129+staff@gmail.com";
 
 // ---- 4. Starting values. After the first login, change these in admin > Settings
 // (the online values then replace these).

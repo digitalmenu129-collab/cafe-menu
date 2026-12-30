@@ -91,14 +91,14 @@ dialog{border:1px solid var(--line);border-radius:14px;width:min(94vw,540px);pad
 <script type="module">
 import * as CFG from './config.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,initializeAuth,inMemoryPersistence,signInWithEmailAndPassword,onAuthStateChanged,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {getFirestore,collection,doc,onSnapshot,setDoc,addDoc,updateDoc,deleteDoc,deleteField,writeBatch,query,orderBy,limit,where,getDocs,Timestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FC=CFG.firebaseConfig,CL=CFG.cloudinary||{cloudName:'PASTE',uploadPreset:''},OWN=(CFG.adminEmail||'').toLowerCase(),STF=(CFG.staffEmail||'').toLowerCase();
 if(FC.apiKey.startsWith('PASTE')){$('login').innerHTML='<h1>Setup needed</h1><p>Open config.js and paste your Firebase details.</p>';throw 0}
-const app=initializeApp(FC),auth=getAuth(app),db=getFirestore(app);
+const app=initializeApp(FC),auth=initializeAuth(app,{persistence:inMemoryPersistence}),db=getFirestore(app);
 const DEF={cafeName:'Cafe',logoUrl:'',upiId:'',upiMcc:'5812',whatsapp:'',openingMsg:'',currency:'₹',acceptingOrders:true,chargePct:0,chargeLabel:'GST',openFrom:'',openTo:'',countryCode:'91'};
 let S={...DEF,...CFG.defaultSettings},dishes=[],cats=[],offers=[],orders=[],calls=[],seenO=null,seenC=null,unsub=[],owner=false,ctx;
 const money=n=>S.currency+(+(+n).toFixed(2));
@@ -125,8 +125,10 @@ const play=k=>{if($('snd').checked)try{SND[k]()}catch(e){}};
 async function login(){const p=$('pw'),b=$('si'),e=$('le'),pw=p.value;if(b.disabled)return;
   if(!pw){e.textContent='Enter your password.';return p.focus()}
   e.textContent='';b.disabled=true;b.textContent='Signing in…';
-  try{await signInWithEmailAndPassword(auth,OWN,pw);p.value=''}
-  catch(x){e.textContent=x.code==='auth/network-request-failed'?'No internet. Try again.':x.code==='auth/too-many-requests'?'Too many tries. Wait a few minutes and try again.':['auth/invalid-credential','auth/wrong-password'].includes(x.code)?'Wrong password.':'Could not sign in. Try again.';p.select()}
+  try{try{await signInWithEmailAndPassword(auth,OWN,pw)}
+      catch(x){if(!STF||!['auth/invalid-credential','auth/wrong-password','auth/user-not-found'].includes(x.code))throw x;await signInWithEmailAndPassword(auth,STF,pw)}
+    p.value=''}
+  catch(x){e.textContent=x.code==='auth/network-request-failed'?'No internet. Try again.':x.code==='auth/too-many-requests'?'Too many tries. Wait a few minutes and try again.':['auth/invalid-credential','auth/wrong-password','auth/user-not-found'].includes(x.code)?'Wrong password.':'Could not sign in. Try again.';p.select()}
   b.disabled=false;b.textContent='Sign in'}
 $('sp').onchange=x=>{$('pw').type=x.target.checked?'text':'password'};
 $('pw').focus();
