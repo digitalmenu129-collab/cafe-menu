@@ -205,22 +205,19 @@ function drawItem(){
 }
 
 // cart
-function upsell(){const u=dishes.filter(d=>d.available!==false&&!d.sizes?.length&&!cheeseP(d)&&/shake|drink|coffe|tea|juice|cold|beverage|water|soda|lassi/i.test((catOf(d)||{}).name||'')&&!Object.values(cart).some(v=>v.id===d.id)).slice(0,3);
-  return u.length?`<div class="box" style="margin-top:12px"><b>Add a drink?</b><div class="chips" style="margin-top:8px">${u.map(d=>`<button data-up="${d.id}">${esc(d.name)}<small>+${money(d.price)}</small></button>`).join('')}</div></div>`:''}
 function vCart(){
   const c=calc();
   if(!c.n)return B('<h2>Your cart</h2><p class="empty">Your cart is empty. Add something tasty! 😊</p>');
   const o=c.o,need=o&&c.sub<(+o.minTotal||0);
   B('<h2>Your cart</h2>'+c.L.map(x=>`<div class="row"><div>${esc(x.d.name)}<small>${[x.sz&&x.sz.name,x.ch&&'Extra cheese',money(x.u)+' each'].filter(Boolean).map(esc).join(' · ')}</small></div><div class="step" data-k="${esc(x.k)}"><button data-a="-" aria-label="Less">−</button><span>${x.q}</span><button data-a="+" aria-label="More">+</button></div><b>${money(x.u*x.q)}</b><button class="x" data-rm="${esc(x.k)}" aria-label="Remove">🗑</button></div>`).join('')
   +(o?`<p class="note">🏷️ ${esc(o.title)} ${need?`– add ${money(o.minTotal-c.sub)} more to use it`:'applied'} · <a href="#" id="roff" style="color:var(--ac)">remove</a></p>`:'')
-  +upsell()+totals()+'<button class="main" id="go">Checkout</button>');
+  +totals()+'<button class="main" id="go">Checkout</button>');
   $('go').onclick=()=>canOrder()?vForm():toast('Sorry, we are not taking orders right now.');
   if($('roff'))$('roff').onclick=e=>{e.preventDefault();claimed=null;save();vCart();bar()};
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-a]');if(a){const k=a.closest('[data-k]').dataset.k,v=cart[k];if(v){v.q+=a.dataset.a==='+'?1:-1;if(v.q<=0)delete cart[k];save();bar();setBadge(v.id);vCart()}}
-  const r=e.target.closest('[data-rm]');if(r){const v=cart[r.dataset.rm];delete cart[r.dataset.rm];save();bar();if(v)setBadge(v.id);vCart()}
-  const up=e.target.closest('[data-up]');if(up){addLine(byId[up.dataset.up],'',false,1);vCart()}});
+  const r=e.target.closest('[data-rm]');if(r){const v=cart[r.dataset.rm];delete cart[r.dataset.rm];save();bar();if(v)setBadge(v.id);vCart()}});
 
 // checkout: Dine-in (table) or Parcel (address)
 function vForm(){
